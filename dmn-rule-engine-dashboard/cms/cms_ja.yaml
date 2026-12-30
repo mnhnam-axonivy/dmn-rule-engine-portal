@@ -8,6 +8,7 @@ Dialogs:
               dashboard:
                 ByProject: プロジェクトによる
                 ByUser: '{0} による'
+                RolledBackBy: '{0} がロールバック、{1}'
                 RuleDashboard:
                   Activate: 有効化
                   Activated: 有効化
@@ -25,11 +26,16 @@ Dialogs:
                   Live: 適用中
                   Messages:
                     Activated: '{0} のバージョン {1} を適用しました。プロセスは次回の評価からこのバージョンを使用します。'
+                    NoEarlierVersion: '{0} には、バージョン {1} より前に適用されていたバージョンがありません。'
                     NotActivated: '{0} のバージョン {1} は有効化されませんでした。プロセスが使用するフィールドが変わります。'
+                    NotRolledBack: '{0} のバージョン {1} には戻せません。プロセスが使用するフィールドが変わります。'
+                    RolledBack: '{0} のバージョン {1} を再び適用しました。プロセスは次回の評価からこのバージョンを使用します。'
                   NoRules: このアプリケーションには DMN ファイルを持つプロジェクトがありません。
                   Project: プロジェクト {0}
                   Refresh: 更新
                   Result: 結果
+                  RollBack: ロールバック
+                  RollBackHint: 現在の適用バージョンの前に適用されていたバージョンに戻します
                   Rule: ルール
                   Source: 作成元
                   Status: ステータス

@@ -6,7 +6,7 @@ Halten Sie die Geschäftsregeln Ihrer Prozesse in [DMN](https://www.omg.org/dmn/
 
 - **Business Rule element:** ein Prozesselement, das eine Entscheidung mit Ihren Prozessdaten auswertet und das Ergebnis zurückschreibt.
 - **Java-API:** `RuleEngine.evaluate` wertet eine Entscheidung aus Ihrem eigenen Code aus.
-- **Regel-Dashboard:** Sehen Sie die DMN-Regeln Ihrer Applikation und was jede Regel entscheidet, und ändern Sie eine Regel zur Laufzeit im DMN-Editor von Apache KIE, mit Versionen, die Sie aktivieren, auch im Axon Ivy Portal.
+- **Regel-Dashboard:** Sehen Sie die DMN-Regeln Ihrer Applikation und was jede Regel entscheidet, und ändern Sie eine Regel zur Laufzeit im DMN-Editor von Apache KIE, mit Versionen, die Sie aktivieren und zurückrollen, auch im Axon Ivy Portal.
 - **Klare Fehler:** Jeder Fehler ist ein BPMN-Fehler, dessen Code mit `rule:engine` beginnt. Ein Error Boundary Event fängt also alle ab.
 
 ## Demo
@@ -104,7 +104,8 @@ Das Projekt `dmn-rule-engine-dashboard` ist ein Dashboard für die Regeln einer 
 - Die Details einer Regel listen ihre Versionen auf, die neueste zuerst: Version, Status, Herkunft (Projekt oder Portal), Autor, Erstellungszeit und Beschreibung. Die `.dmn`-Datei des Projekts ist die erste Version und die Live-Version. **View** und **Edit** öffnen jede Version.
 - **Activate** macht eine Version live und löst die bisherige Live-Version ab. Die Prozesse verwenden die Live-Version ab ihrer nächsten Auswertung. Die Details zeigen, wer eine Version live gemacht hat und wann. **Save and activate** im Editor erledigt beide Schritte.
 - Eine Version kann nicht live gehen, wenn sie die Felder ändert, die die Prozesse zuordnen, verglichen mit der `.dmn`-Datei des Projekts: eine Entscheidung hinzugefügt oder entfernt; eine Eingabe oder das Ergebnis einer Entscheidung hinzugefügt, entfernt oder von anderem Typ; eine neue Eingabe des Modells, die keine Entscheidung braucht. Eine solche Version bleibt ein Entwurf, und das Dashboard listet auf, was sie ändert.
-- Sobald Sie eine Version aktiviert haben, bleibt die Live-Version live, wenn ihr Projekt erneut deployt wird: Eine geänderte `.dmn`-Datei ist eine neue Version, die Sie aktivieren können.
+- **Roll back** in den Details macht die Version wieder live, die vor der Live-Version live war, ab der nächsten Auswertung. Die Details zeigen, wer zurückgerollt hat und wann. Ohne frühere Live-Version sagt das Dashboard das. Eine Version, die die Felder ändert, wird nicht wieder live gemacht.
+- Sobald Sie eine Version aktiviert oder zurückgerollt haben, bleibt die Live-Version live, wenn ihr Projekt erneut deployt wird: Eine geänderte `.dmn`-Datei ist eine neue Version, die Sie aktivieren können.
 - Die Versionen sind Dateien der Applikation, im Ordner `dmn-rule-engine` ihrer Dateien.
 - Das Axon Ivy Portal dieses Repositorys zeigt das Dashboard in seinen **Admin Settings**, im Tab **Rule Management**, einem Administrator mit der Rolle `DMN_RULE_ADMIN`.
 
@@ -137,5 +138,5 @@ Das Projekt `dmn-rule-engine-dashboard` ist ein Dashboard für die Regeln einer 
 - Für die Eingaben und Ergebnisse werden nur Axon Ivy Datenklassen unterstützt, keine Objekte einfacher Java-Klassen.
 - Ein Modell, das eine andere DMN-Datei importiert, wird mit `rule:engine:dmn:invalid_model` abgelehnt.
 - Das Dashboard unterscheidet die Regeln nach dem Namen des Modells: Haben zwei Projekte einer Applikation eine DMN-Datei desselben Namens, zeigt es die des ersten Projekts, und beide Projekte entscheiden mit der Version, die Sie aktivieren.
-- Das Dashboard hat keinen Freigabeschritt: Ein Benutzer mit der Rolle `DMN_RULE_ADMIN` aktiviert eine Version allein.
+- Das Dashboard hat keinen Freigabeschritt: Ein Benutzer mit der Rolle `DMN_RULE_ADMIN` aktiviert eine Version oder rollt zurück, allein.
 - Das Dashboard nennt die geänderten Felder einer Version auf Englisch.

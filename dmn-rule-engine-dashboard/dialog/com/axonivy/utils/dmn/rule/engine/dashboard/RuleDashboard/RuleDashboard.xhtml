@@ -99,6 +99,7 @@
             <p:column headerText="#{ivy.cms.co(cms.concat('Activated'))}" styleClass="w-11rem">
               <h:outputText value="#{ruleDisplayBean.time(row.version.activatedAt)}" />
               <span class="block text-sm text-color-secondary">#{ruleDisplayBean.activatedBy(row.version)}</span>
+              <span class="block text-sm text-color-secondary">#{ruleDisplayBean.rolledBack(row.version)}</span>
             </p:column>
             <p:column headerText="#{ivy.cms.co(cms.concat('Description'))}">
               <h:outputText value="#{row.version.description}" />
@@ -124,7 +125,11 @@
             </p:column>
           </p:dataTable>
 
-          <div class="flex justify-content-end mt-3">
+          <div class="flex flex-wrap align-items-center justify-content-between gap-3 mt-3">
+            <p:commandButton id="rollback" icon="pi pi-undo" styleClass="ui-button-outlined"
+              value="#{ivy.cms.co(cms.concat('RollBack'))}" title="#{ivy.cms.co(cms.concat('RollBackHint'))}"
+              actionListener="#{data.dashboard.rollback}" process="@this" update="@form :form"
+              oncomplete="if (PrimeFaces.widgets.rulesTable) PF('rulesTable').filter()" />
             <p:commandButton id="close" type="button" styleClass="ui-button-flat" value="#{ivy.cms.co(cms.concat('Close'))}"
               onclick="PF('detailsDialog').hide()" />
           </div>

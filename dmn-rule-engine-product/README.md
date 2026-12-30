@@ -6,7 +6,7 @@ Keep the business rules of your processes in [DMN](https://www.omg.org/dmn/) dec
 
 - **Business Rule element:** a process element that evaluates a decision with your process data and writes the result back.
 - **Java API:** `RuleEngine.evaluate` evaluates a decision from your own code.
-- **Rule dashboard:** see the DMN rules of your application and what each rule decides, and change a rule at runtime in the DMN editor of Apache KIE, with versions you activate, also in the Axon Ivy Portal.
+- **Rule dashboard:** see the DMN rules of your application and what each rule decides, and change a rule at runtime in the DMN editor of Apache KIE, with versions you activate and roll back, also in the Axon Ivy Portal.
 - **Clear errors:** every error is a BPMN error whose code starts with `rule:engine`, so one error boundary event catches all of them.
 
 ## Demo
@@ -104,7 +104,8 @@ The project `dmn-rule-engine-dashboard` is a dashboard for the rules of an appli
 - The details of a rule list its versions, the newest first: version, status, source (project or Portal), author, creation time and description. The `.dmn` file of the project is the first version, and the live one. **View** and **Edit** open any version.
 - **Activate** makes a version live and retires the one that was live. The processes use the live version from their next evaluation. The details show who made a version live, and when. **Save and activate** in the editor does both steps.
 - A version cannot go live if it changes the fields that the processes map, compared with the `.dmn` file of the project: a decision added or removed; an input or the result of a decision added, removed or of another type; a new input of the model that no decision needs. Such a version stays a draft, and the dashboard lists what it changes.
-- Once you activated a version, the live version stays live when its project is deployed again: a changed `.dmn` file is a new version, for you to activate.
+- **Roll back** in the details makes the version live again that was live before the live one, from the next evaluation on. The details show who rolled back, and when. Without an earlier live version, the dashboard says so. A version that changes the fields is not made live again.
+- Once you activated a version or rolled back, the live version stays live when its project is deployed again: a changed `.dmn` file is a new version, for you to activate.
 - The versions are files of the application, in the folder `dmn-rule-engine` of its files.
 - The Axon Ivy Portal of this repository shows the dashboard in its **Admin Settings**, in the tab **Rule Management**, to an administrator who has the role `DMN_RULE_ADMIN`.
 
@@ -137,5 +138,5 @@ The project `dmn-rule-engine-dashboard` is a dashboard for the rules of an appli
 - Only Axon Ivy data classes are supported for the inputs and results, not objects of plain Java classes.
 - A model that imports another DMN file is refused with `rule:engine:dmn:invalid_model`.
 - The dashboard tells the rules apart by the name of the model: if two projects of an application have a DMN file of the same name, it shows the one of the first project, and both projects decide with the version you activate.
-- The dashboard has no approval step: a user with the role `DMN_RULE_ADMIN` activates a version alone.
+- The dashboard has no approval step: a user with the role `DMN_RULE_ADMIN` activates a version or rolls back alone.
 - The dashboard names the changed fields of a version in English.

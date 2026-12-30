@@ -95,11 +95,31 @@ public final class VersionStore {
   public RuleVersion activate(String model, int version, String user) {
     synchronized (CHANGES) {
       var versions = versions(model);
-      var target = versions.stream()
-          .filter(each -> each.version() == version)
-          .findFirst()
-          .orElseThrow(() -> new RuleEngineException(Errors.NO_VERSION.formatted(model, version)));
+      var target = require(model, versions, version);
       return target.status() == VersionStatus.LIVE ? target : goLive(model, versions, target, user);
+    }
+  }
+
+  /**
+   * Makes the version live again that was live before the live one. It keeps the version that was live before itself,
+   * so the next rollback goes one more back.
+   *
+   * @return empty if no version was live before the live one
+   */
+  public Optional<RuleVersion> rollback(String model, String user) {
+    synchronized (CHANGES) {
+      var versions = versions(model);
+      var withdrawn = live(versions).filter(live -> live.previousVersion() != null);
+      if (withdrawn.isEmpty()) {
+        return Optional.empty();
+      }
+      var target = require(model, versions, withdrawn.get().previousVersion());
+      var live = target.live(user, target.previousVersion());
+      var rolledBack = withdrawn.get().rolledBack(user);
+      writeIndex(model, versions.stream()
+          .map(each -> each.version() == rolledBack.version() ? rolledBack : besideLive(each, live))
+          .toList());
+      return Optional.of(live);
     }
   }
 
@@ -143,6 +163,13 @@ public final class VersionStore {
 
   private static Optional<RuleVersion> live(List<RuleVersion> versions) {
     return versions.stream().filter(each -> each.status() == VersionStatus.LIVE).findFirst();
+  }
+
+  private static RuleVersion require(String model, List<RuleVersion> versions, int version) {
+    return versions.stream()
+        .filter(each -> each.version() == version)
+        .findFirst()
+        .orElseThrow(() -> new RuleEngineException(Errors.NO_VERSION.formatted(model, version)));
   }
 
   /** As a draft. The file first: a version that is listed always has its file. */
