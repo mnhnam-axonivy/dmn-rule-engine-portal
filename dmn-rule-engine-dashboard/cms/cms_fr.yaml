@@ -20,3 +20,13 @@ Dialogs:
                   Rule: Règle
                   Title: Tableau de bord des règles
                   Unreadable: Le moteur DMN ne peut pas lire ce fichier
+                  View: Afficher
+                RuleEditor:
+                  Close: Fermer
+                  EditorCannotOpen: L'éditeur DMN ne peut pas ouvrir cette règle.
+                  EditorLoading: L'éditeur DMN démarre…
+                  EditorNotLoaded: L'éditeur DMN n'a pas pu être chargé.
+                  Messages:
+                    NoModel: Aucun projet de cette application ne contient de règle {0}.
+                  ReadOnly: Lecture seule
+                  Title: Règle {0}

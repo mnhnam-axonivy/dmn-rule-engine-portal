@@ -20,3 +20,13 @@ Dialogs:
                   Rule: ルール
                   Title: ルールダッシュボード
                   Unreadable: DMN エンジンはこのファイルを読み取れません
+                  View: 表示
+                RuleEditor:
+                  Close: 閉じる
+                  EditorCannotOpen: DMN エディターでこのルールを開けません。
+                  EditorLoading: DMN エディターを起動しています…
+                  EditorNotLoaded: DMN エディターを読み込めませんでした。
+                  Messages:
+                    NoModel: このアプリケーションにはルール {0} を持つプロジェクトがありません。
+                  ReadOnly: 読み取り専用
+                  Title: ルール {0}

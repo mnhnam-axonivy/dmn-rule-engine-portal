@@ -20,3 +20,13 @@ Dialogs:
                   Rule: Regel
                   Title: Regel-Dashboard
                   Unreadable: Die DMN-Engine kann diese Datei nicht lesen
+                  View: Anzeigen
+                RuleEditor:
+                  Close: Schließen
+                  EditorCannotOpen: Der DMN-Editor kann diese Regel nicht öffnen.
+                  EditorLoading: Der DMN-Editor wird gestartet…
+                  EditorNotLoaded: Der DMN-Editor konnte nicht geladen werden.
+                  Messages:
+                    NoModel: Kein Projekt dieser Applikation hat eine Regel {0}.
+                  ReadOnly: Schreibgeschützt
+                  Title: Regel {0}

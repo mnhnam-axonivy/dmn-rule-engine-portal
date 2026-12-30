@@ -34,6 +34,11 @@
               <h:outputText value="#{rule.problem}" />
             </h:panelGroup>
           </p:column>
+          <p:column styleClass="w-6rem text-right">
+            <p:commandButton id="view" icon="pi pi-eye" styleClass="ui-button-flat ui-button-rounded"
+              title="#{ivy.cms.co(cms.concat('View'))}" ariaLabel="#{ivy.cms.co(cms.concat('View'))}"
+              actionListener="#{logic.view(rule.name)}" process="@this" />
+          </p:column>
         </p:dataTable>
       </h:form>
 
