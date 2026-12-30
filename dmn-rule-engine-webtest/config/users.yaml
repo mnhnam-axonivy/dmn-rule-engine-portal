@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/users.json
+Users:
+  - Name: ruleadmin
+    Password: ruleadmin
+    FullName: Rule Admin
+    Roles:
+      - DMN_RULE_ADMIN
+      - AXONIVY_PORTAL_ADMIN
