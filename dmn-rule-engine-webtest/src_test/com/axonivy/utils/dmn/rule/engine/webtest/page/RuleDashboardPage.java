@@ -42,6 +42,11 @@ public class RuleDashboardPage {
     return new RuleEditorPage();
   }
 
+  public RuleEditorPage edit(String rule) {
+    rule(rule).$("[id$=':edit']").click();
+    return new RuleEditorPage();
+  }
+
   public SelenideElement showDetails(String rule) {
     ruleNames().findBy(exactText(rule)).click();
     return details().shouldBe(visible);
@@ -53,5 +58,23 @@ public class RuleDashboardPage {
 
   public ElementsCollection decisions() {
     return $$("[id$=':decisions_data'] tr");
+  }
+
+  public ElementsCollection versions() {
+    return $$("[id$=':versions_data'] tr");
+  }
+
+  public SelenideElement version(int version) {
+    return $$("[id$=':versions_data'] td:first-child").findBy(exactText(String.valueOf(version))).closest("tr");
+  }
+
+  public RuleEditorPage viewVersion(int version) {
+    version(version).$("[id$=':view-version']").click();
+    return new RuleEditorPage();
+  }
+
+  public RuleEditorPage editVersion(int version) {
+    version(version).$("[id$=':edit-version']").click();
+    return new RuleEditorPage();
   }
 }

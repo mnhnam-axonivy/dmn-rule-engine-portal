@@ -12,7 +12,7 @@ Read our [documentation](dmn-rule-engine-product/README.md).
 | Module | Content |
 | --- | --- |
 | [dmn-rule-engine](dmn-rule-engine) | The connector: the Business Rule element, the Java API `RuleEngine`, the mapping between process data and DMN, and the DMN engine of Apache KIE 10.2.0 |
-| [dmn-rule-engine-dashboard](dmn-rule-engine-dashboard) | The rule dashboard: the DMN rules of an application, what each rule decides, and its decision table in the DMN editor of Apache KIE |
+| [dmn-rule-engine-dashboard](dmn-rule-engine-dashboard) | The rule dashboard: the DMN rules of an application and what each rule decides, with the DMN editor of Apache KIE to see a rule and to save new versions of it |
 | [dmn-rule-engine-demo](dmn-rule-engine-demo) | The demos: invoice discounts decided by a DMN table, and the review of an invoice the rules cannot decide |
 | [dmn-rule-engine-test](dmn-rule-engine-test) | The tests of the connector and of the demos |
 | [dmn-rule-engine-webtest](dmn-rule-engine-webtest) | The web tests: they drive the demos and the rule dashboard in a browser, also inside the Portal |

@@ -8,14 +8,16 @@
   "elements" : [ {
       "id" : "f0",
       "type" : "HtmlDialogStart",
-      "name" : "start(String)",
+      "name" : "start(String,Integer,Boolean)",
       "config" : {
         "signature" : "start",
         "input" : {
           "params" : [
-            { "name" : "model", "type" : "String", "desc" : "The rule to show: the name of its .dmn file" }
+            { "name" : "model", "type" : "String", "desc" : "The rule to open: the name of its .dmn file" },
+            { "name" : "version", "type" : "Integer", "desc" : "The version to open; 0 opens the live version" },
+            { "name" : "readOnly", "type" : "Boolean", "desc" : "Whether the editor only shows the rule" }
           ],
-          "code" : "out.editor = com.axonivy.utils.dmn.rule.engine.dashboard.RuleEditorController.open(param.model);"
+          "code" : "out.editor = com.axonivy.utils.dmn.rule.engine.dashboard.RuleEditorController.open(param.model, param.version, param.readOnly);"
         },
         "guid" : "AE72ADCA4C4FBF78"
       },

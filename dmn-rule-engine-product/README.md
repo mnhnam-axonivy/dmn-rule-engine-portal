@@ -6,7 +6,7 @@ Keep the business rules of your processes in [DMN](https://www.omg.org/dmn/) dec
 
 - **Business Rule element:** a process element that evaluates a decision with your process data and writes the result back.
 - **Java API:** `RuleEngine.evaluate` evaluates a decision from your own code.
-- **Rule dashboard:** see the DMN rules of your application, what each rule decides and its decision table, also in the Axon Ivy Portal.
+- **Rule dashboard:** see the DMN rules of your application and what each rule decides, and save new versions of a rule in the DMN editor of Apache KIE, also in the Axon Ivy Portal.
 - **Clear errors:** every error is a BPMN error whose code starts with `rule:engine`, so one error boundary event catches all of them.
 
 ## Demo
@@ -92,13 +92,17 @@ response.messages();   // warnings of the engine, for example that no rule match
 The project `dmn-rule-engine-dashboard` is a dashboard for the rules of an application.
 
 1. Deploy the project to the application of the projects whose rules it shows.
-2. Give the role `DMN_RULE_ADMIN` to the users who may see the rules.
+2. Give the role `DMN_RULE_ADMIN` to the users who may see and change the rules.
 3. Start **Rule dashboard**.
 
 - The dashboard lists every `.dmn` file of the projects of the application, with its project and its decisions. The list can be filtered by name, sorted and refreshed.
 - A click on a rule shows its details: each decision with its inputs and their types, and the type of its result.
 - A file the DMN engine cannot read is marked in the list, with the reason.
 - **View** shows the decision table of a rule in the DMN editor of Apache KIE, read-only. **Close** shows the list again.
+- **Edit** opens a rule in the editor. **Check** lets the DMN engine check the rule, without saving it. **Save as draft** stores a new version, with a description if you give one. The processes keep using the rule as before.
+- A rule with errors is not saved, and neither is a rule without a change.
+- The details of a rule list its versions, the newest first: version, status, source (project or Portal), author, creation time and description. The `.dmn` file of the project is the first version. **View** and **Edit** open any version.
+- The versions are files of the application, in the folder `dmn-rule-engine` of its files.
 - The Axon Ivy Portal of this repository shows the dashboard in its **Admin Settings**, in the tab **Rule Management**, to an administrator who has the role `DMN_RULE_ADMIN`.
 
 ### Supported types

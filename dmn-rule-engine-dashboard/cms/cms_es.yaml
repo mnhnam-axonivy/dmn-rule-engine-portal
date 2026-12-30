@@ -7,26 +7,57 @@ Dialogs:
             engine:
               dashboard:
                 RuleDashboard:
+                  Author: Autor
                   Close: Cerrar
+                  Created: Creada
                   Decision: Decisión
                   Decisions: Decisiones
+                  Description: Descripción
                   Details: Detalles
+                  Edit: Editar
+                  EditVersion: Crear una versión nueva a partir de esta
                   Inputs: Entradas
-                  Intro: 'Las reglas DMN de esta aplicación: los archivos .dmn de sus proyectos. Haga clic en una regla para ver qué decide.'
+                  Intro: 'Las reglas DMN de esta aplicación: los archivos .dmn de sus proyectos. Haga clic en una regla para ver qué decide y sus versiones.'
                   NoRules: Ningún proyecto de esta aplicación tiene un archivo DMN.
                   Project: Proyecto {0}
                   Refresh: Actualizar
                   Result: Resultado
                   Rule: Regla
+                  Source: Origen
+                  Status: Estado
                   Title: Panel de reglas
                   Unreadable: El motor DMN no puede leer este archivo
+                  Version: Versión
+                  Versions: Versiones
                   View: Ver
+                  ViewVersion: Ver esta versión
                 RuleEditor:
+                  Check: Comprobar
+                  CheckHint: El motor DMN comprueba la regla, sin guardarla
                   Close: Cerrar
+                  DescriptionPlaceholder: ¿Qué ha cambiado? (opcional)
                   EditorCannotOpen: El editor DMN no puede abrir esta regla.
                   EditorLoading: El editor DMN se está iniciando…
                   EditorNotLoaded: No se pudo cargar el editor DMN.
+                  LeaveWithUnsavedChanges: Sus cambios no están guardados. ¿Cerrar el editor de todos modos?
                   Messages:
+                    Invalid: 'La regla {0} tiene errores:'
+                    MoreFindings: '… y {0} hallazgos más.'
+                    NoChange: 'Nada ha cambiado: la versión {1} de {0} tiene este contenido. No se crea ninguna versión nueva.'
                     NoModel: Ningún proyecto de esta aplicación tiene una regla {0}.
+                    NoVersion: La regla {0} no tiene la versión {1}.
+                    SavedDraft: La versión {1} de {0} está guardada como borrador. Los procesos siguen usando la versión activa.
+                    Valid: La regla {0} es válida.
                   ReadOnly: Solo lectura
+                  SaveAsDraft: Guardar como borrador
+                  SaveAsDraftHint: Guardar una versión nueva. Los procesos siguen usando la versión activa.
                   Title: Regla {0}
+                  UnsavedChanges: Cambios sin guardar
+                Source:
+                  PORTAL: Portal
+                  PROJECT: Proyecto
+                Status:
+                  DRAFT: Borrador
+                  LIVE: Activa
+                  RETIRED: Retirada
+                VersionLabel: Versión {0}

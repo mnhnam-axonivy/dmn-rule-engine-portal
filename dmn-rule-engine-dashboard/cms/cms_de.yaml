@@ -7,26 +7,57 @@ Dialogs:
             engine:
               dashboard:
                 RuleDashboard:
+                  Author: Autor
                   Close: Schließen
+                  Created: Erstellt
                   Decision: Entscheidung
                   Decisions: Entscheidungen
+                  Description: Beschreibung
                   Details: Details
+                  Edit: Bearbeiten
+                  EditVersion: Aus dieser Version eine neue machen
                   Inputs: Eingaben
-                  Intro: 'Die DMN-Regeln dieser Applikation: die .dmn-Dateien ihrer Projekte. Klicken Sie auf eine Regel, um zu sehen, was sie entscheidet.'
+                  Intro: 'Die DMN-Regeln dieser Applikation: die .dmn-Dateien ihrer Projekte. Klicken Sie auf eine Regel, um zu sehen, was sie entscheidet, und ihre Versionen.'
                   NoRules: Kein Projekt dieser Applikation hat eine DMN-Datei.
                   Project: Projekt {0}
                   Refresh: Aktualisieren
                   Result: Ergebnis
                   Rule: Regel
+                  Source: Herkunft
+                  Status: Status
                   Title: Regel-Dashboard
                   Unreadable: Die DMN-Engine kann diese Datei nicht lesen
+                  Version: Version
+                  Versions: Versionen
                   View: Anzeigen
+                  ViewVersion: Diese Version anzeigen
                 RuleEditor:
+                  Check: Prüfen
+                  CheckHint: Die DMN-Engine prüft die Regel, ohne sie zu speichern
                   Close: Schließen
+                  DescriptionPlaceholder: Was wurde geändert? (optional)
                   EditorCannotOpen: Der DMN-Editor kann diese Regel nicht öffnen.
                   EditorLoading: Der DMN-Editor wird gestartet…
                   EditorNotLoaded: Der DMN-Editor konnte nicht geladen werden.
+                  LeaveWithUnsavedChanges: Ihre Änderungen sind nicht gespeichert. Den Editor trotzdem schließen?
                   Messages:
+                    Invalid: 'Die Regel {0} hat Fehler:'
+                    MoreFindings: '… und {0} weitere Befunde.'
+                    NoChange: 'Nichts geändert: Version {1} von {0} hat diesen Inhalt. Es wird keine neue Version erstellt.'
                     NoModel: Kein Projekt dieser Applikation hat eine Regel {0}.
+                    NoVersion: Die Regel {0} hat keine Version {1}.
+                    SavedDraft: Version {1} von {0} ist als Entwurf gespeichert. Die Prozesse verwenden weiterhin die Live-Version.
+                    Valid: Die Regel {0} ist gültig.
                   ReadOnly: Schreibgeschützt
+                  SaveAsDraft: Als Entwurf speichern
+                  SaveAsDraftHint: Eine neue Version speichern. Die Prozesse verwenden weiterhin die Live-Version.
                   Title: Regel {0}
+                  UnsavedChanges: Ungespeicherte Änderungen
+                Source:
+                  PORTAL: Portal
+                  PROJECT: Projekt
+                Status:
+                  DRAFT: Entwurf
+                  LIVE: Live
+                  RETIRED: Abgelöst
+                VersionLabel: Version {0}

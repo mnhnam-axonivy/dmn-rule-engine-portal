@@ -12,7 +12,7 @@
         "signature" : "dashboard",
         "request" : {
           "name" : "Rule dashboard",
-          "description" : "The DMN rules of the application, what each rule decides, and its decision table."
+          "description" : "The DMN rules of the application and their versions: see what a rule decides, and change it in the DMN editor."
         },
         "permission" : {
           "anonymous" : false,
@@ -36,7 +36,9 @@
         "output" : {
           "map" : {
             "out" : "in",
-            "out.model" : "result.model"
+            "out.model" : "result.model",
+            "out.readOnly" : "result.readOnly",
+            "out.version" : "result.version"
           }
         }
       },
@@ -51,10 +53,12 @@
       "type" : "DialogCall",
       "name" : "Rule editor",
       "config" : {
-        "dialog" : "com.axonivy.utils.dmn.rule.engine.dashboard.RuleEditor:start(String)",
+        "dialog" : "com.axonivy.utils.dmn.rule.engine.dashboard.RuleEditor:start(String,Integer,Boolean)",
         "call" : {
           "map" : {
-            "param.model" : "in.model"
+            "param.model" : "in.model",
+            "param.version" : "in.version",
+            "param.readOnly" : "in.readOnly"
           }
         }
       },

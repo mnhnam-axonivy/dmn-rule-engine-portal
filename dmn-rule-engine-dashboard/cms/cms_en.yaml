@@ -7,26 +7,57 @@ Dialogs:
             engine:
               dashboard:
                 RuleDashboard:
+                  Author: Author
                   Close: Close
+                  Created: Created
                   Decision: Decision
                   Decisions: Decisions
+                  Description: Description
                   Details: Details
+                  Edit: Edit
+                  EditVersion: Change this version into a new one
                   Inputs: Inputs
-                  Intro: 'The DMN rules of this application: the .dmn files of its projects. Click a rule to see what it decides.'
+                  Intro: 'The DMN rules of this application: the .dmn files of its projects. Click a rule to see what it decides, and its versions.'
                   NoRules: No project of this application has a DMN file.
                   Project: Project {0}
                   Refresh: Refresh
                   Result: Result
                   Rule: Rule
+                  Source: Source
+                  Status: Status
                   Title: Rule dashboard
                   Unreadable: The DMN engine cannot read this file
+                  Version: Version
+                  Versions: Versions
                   View: View
+                  ViewVersion: View this version
                 RuleEditor:
+                  Check: Check
+                  CheckHint: Let the DMN engine check the rule, without saving it
                   Close: Close
+                  DescriptionPlaceholder: What changed? (optional)
                   EditorCannotOpen: The DMN editor cannot open this rule.
                   EditorLoading: The DMN editor is starting…
                   EditorNotLoaded: The DMN editor could not be loaded.
+                  LeaveWithUnsavedChanges: Your changes are not saved. Close the editor anyway?
                   Messages:
+                    Invalid: 'The rule {0} has errors:'
+                    MoreFindings: '… and {0} more findings.'
+                    NoChange: 'Nothing changed: version {1} of {0} has this content. No new version is created.'
                     NoModel: No project of this application has a rule {0}.
+                    NoVersion: The rule {0} has no version {1}.
+                    SavedDraft: Version {1} of {0} is saved as draft. The processes keep using the live version.
+                    Valid: The rule {0} is valid.
                   ReadOnly: Read-only
+                  SaveAsDraft: Save as draft
+                  SaveAsDraftHint: Store a new version. The processes keep using the live version.
                   Title: Rule {0}
+                  UnsavedChanges: Unsaved changes
+                Source:
+                  PORTAL: Portal
+                  PROJECT: Project
+                Status:
+                  DRAFT: Draft
+                  LIVE: Live
+                  RETIRED: Retired
+                VersionLabel: Version {0}

@@ -1,18 +1,19 @@
 /*
- * The DMN editor of Apache KIE in the dialog RuleEditor. It shows the DMN of the hidden field .rule-editor-dmn.
+ * The DMN editor of Apache KIE in the dialog RuleEditor. The DMN goes in and out through the hidden field
+ * .rule-editor-dmn.
  */
-(function () {
+var RuleEditor = (function () {
   'use strict';
 
   var READY_FALLBACK_MS = 15000;
-  var fallback = null;
+  var state = { editor: null, ready: false, dirty: false, busy: false, fallback: null };
 
   function part(name) {
     return document.querySelector('.' + name);
   }
 
-  function text(name) {
-    return part('rule-editor').getAttribute('data-text-' + name) || '';
+  function setting(name) {
+    return part('rule-editor').getAttribute('data-' + name) || '';
   }
 
   function open() {
@@ -22,42 +23,107 @@
       return;
     }
     if (!window.DmnEditor) {
-      problem(text('not-loaded'));
+      problem(setting('text-not-loaded'));
       return;
     }
     // in case the editor frame never reports ready
-    fallback = setTimeout(ready, READY_FALLBACK_MS);
-    window.DmnEditor.open({
+    state.fallback = setTimeout(markReady, READY_FALLBACK_MS);
+    state.editor = window.DmnEditor.open({
       container: container,
       initialContent: Promise.resolve(part('rule-editor-dmn').value),
-      initialFileNormalizedPosixPathRelativeToTheWorkspaceRoot: part('rule-editor').getAttribute('data-model') + '.dmn',
-      readOnly: true,
+      initialFileNormalizedPosixPathRelativeToTheWorkspaceRoot: setting('model') + '.dmn',
+      readOnly: setting('read-only') === 'true',
       onError: function () {
-        problem(text('cannot-open'));
+        problem(setting('text-cannot-open'));
       }
+    });
+    state.editor.subscribeToContentChanges(function (dirty) {
+      state.dirty = dirty;
+      render();
+    });
+    render();
+  }
+
+  function markReady() {
+    clearTimeout(state.fallback);
+    state.ready = true;
+    render();
+  }
+
+  function check() {
+    withContent(window.ruleEditorCheck);
+  }
+
+  function save() {
+    withContent(window.ruleEditorSave);
+  }
+
+  function withContent(send) {
+    if (!state.ready || state.busy) {
+      return;
+    }
+    state.busy = true;
+    render();
+    state.editor.getContent().then(function (xml) {
+      part('rule-editor-dmn').value = xml;
+      send();
+    }).catch(function () {
+      state.busy = false;
+      render();
     });
   }
 
-  function ready() {
-    clearTimeout(fallback);
+  /** oncomplete of check and save */
+  function done() {
+    state.busy = false;
+    if (document.querySelector('[id$=":notices"]').getAttribute('data-saved') === 'true') {
+      state.editor.markAsSaved();
+      state.dirty = false;
+    }
+    render();
+  }
+
+  function close() {
+    if (state.dirty && !window.confirm(setting('text-leave'))) {
+      return;
+    }
+    state.dirty = false;
+    window.ruleEditorClose();
+  }
+
+  function render() {
+    part('rule-editor-dirty').hidden = !state.dirty;
     var loading = part('rule-editor-loading');
     if (!loading.classList.contains('text-red-600')) {
-      loading.hidden = true;
+      loading.hidden = state.ready;
     }
+    document.querySelectorAll('.rule-editor-action').forEach(function (button) {
+      var disabled = !state.ready || state.busy;
+      button.disabled = disabled;
+      button.classList.toggle('ui-state-disabled', disabled);
+    });
   }
 
   function problem(message) {
-    clearTimeout(fallback);
+    clearTimeout(state.fallback);
     var loading = part('rule-editor-loading');
     loading.textContent = message;
     loading.classList.replace('text-color-secondary', 'text-red-600');
     loading.hidden = false;
+    render();
   }
 
   window.addEventListener('message', function (event) {
     var frame = document.querySelector('.rule-editor-container iframe');
     if (frame && event.source === frame.contentWindow && event.data && event.data.type === 'kogitoEditor_ready') {
-      ready();
+      markReady();
+    }
+  });
+
+  window.addEventListener('beforeunload', function (event) {
+    if (state.dirty) {
+      event.preventDefault();
+      event.returnValue = '';
     }
   });
 
@@ -66,4 +132,6 @@
   } else {
     open();
   }
+
+  return { check: check, save: save, done: done, close: close };
 })();
