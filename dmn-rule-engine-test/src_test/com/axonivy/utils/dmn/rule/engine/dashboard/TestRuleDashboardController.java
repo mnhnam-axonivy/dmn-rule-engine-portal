@@ -7,6 +7,7 @@ import static org.junit.jupiter.params.provider.Arguments.argumentSet;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
@@ -117,6 +118,39 @@ class TestRuleDashboardController {
         argumentSet("but not a version that changes the fields", OTHER_FIELDS, 1, changes,
             Stream.concat(Stream.of("Version 2 of discount is not activated: it changes the fields that the processes use."),
                 changes.stream()).map(Notice::error).toList()));
+  }
+
+  @ParameterizedTest
+  @MethodSource("rollbacks")
+  void rollback_makesTheVersionLiveThatWasLiveBefore(Consumer<VersionStore> before, int live, List<Notice> notices) {
+    before.accept(VersionStore.current());
+    var dashboard = new RuleDashboardController();
+    dashboard.setSelected(rule(dashboard, "discount"));
+
+    dashboard.rollback();
+
+    assertThat(dashboard.getNotices()).isEqualTo(notices);
+    assertThat(dashboard.getSelected().live()).isEqualTo(live);
+  }
+
+  @SuppressWarnings("unused")
+  static Stream<Arguments> rollbacks() {
+    Consumer<VersionStore> nothing = store -> {};
+    Consumer<VersionStore> activatedDraft = store -> {
+      store.syncProjectFile("discount", DmnModels.discount());
+      store.save("discount", DmnModels.discount().replace("<text>15</text>", "<text>20</text>"), "ann", null);
+      store.activate("discount", 2, "ann");
+    };
+    Consumer<VersionStore> deployedOtherFields = store -> store.syncProjectFile("discount", DmnModels.TWO_DECISIONS);
+    return Stream.of(
+        argumentSet("after an activation", activatedDraft, 1,
+            List.of(Notice.info("Version 1 of discount is live again. The processes use it from their next evaluation."))),
+        argumentSet("but tells if no version was live before", nothing, 1,
+            List.of(Notice.warn("No version of discount was live before version 1."))),
+        argumentSet("but not if that version changes the fields", deployedOtherFields, 2,
+            Stream.of("Version 1 of discount is not made live again: it changes the fields that the processes use.",
+                "the decision 'discount' is gone", "the decision 'doubled' is new", "the decision 'tripled' is new")
+                .map(Notice::error).toList()));
   }
 
   @Test

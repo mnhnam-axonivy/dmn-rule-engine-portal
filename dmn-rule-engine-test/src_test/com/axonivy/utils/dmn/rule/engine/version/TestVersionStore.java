@@ -97,6 +97,28 @@ class TestVersionStore {
   }
 
   @Test
+  void rollback_makesTheVersionLiveThatWasLiveBefore_untilNoneIsLeft() {
+    store.syncProjectFile("discount", "<first/>");
+    for (int version = 2; version <= 3; version++) {
+      store.save("discount", "<dmn" + version + "/>", "ann", null);
+      store.activate("discount", version, "ann");
+    }
+
+    assertThat(store.rollback("discount", "bob")).map(RuleVersion::version).contains(2);
+    assertThat(store.versions("discount"))
+        .extracting(RuleVersion::version, RuleVersion::status, RuleVersion::activatedBy, RuleVersion::previousVersion,
+            RuleVersion::rolledBackBy)
+        .containsExactly(tuple(3, VersionStatus.RETIRED, "ann", 2, "bob"), tuple(2, VersionStatus.LIVE, "bob", 1, null),
+            tuple(1, VersionStatus.RETIRED, null, null, null));
+    assertThat(store.versions("discount").get(0).rolledBackAt()).isNotNull();
+
+    assertThat(store.rollback("discount", "bob")).map(RuleVersion::version).contains(1);
+    assertThat(store.rollback("discount", "bob")).as("no version was live before the first").isEmpty();
+    assertThat(statuses()).containsExactly(tuple(3, VersionStatus.RETIRED), tuple(2, VersionStatus.RETIRED),
+        tuple(1, VersionStatus.LIVE));
+  }
+
+  @Test
   void find_knowsAVersionByItsDmn_whateverTheLineEndings() {
     store.save("discount", "<a>\n</a>", "ann", null);
 

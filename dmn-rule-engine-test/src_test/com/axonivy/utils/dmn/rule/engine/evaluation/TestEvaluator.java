@@ -79,7 +79,7 @@ class TestEvaluator {
   }
 
   @Test
-  void evaluate_usesTheLiveVersion_ifAUserActivatedIt() throws IOException {
+  void evaluate_usesTheLiveVersion_ifAUserActivatedItOrRolledBackToIt() throws IOException {
     var store = VersionStore.current();
     try (var loader = loader()) {
       store.syncProjectFile("numbers", DmnModels.TWO_DECISIONS.replace("a * 2", "a * 3"));
@@ -91,6 +91,9 @@ class TestEvaluator {
 
       store.activate("numbers", draft.version(), "ann");
       assertThat(doubled(loader)).isEqualTo(10);
+
+      store.rollback("numbers", "ann");
+      assertThat(doubled(loader)).as("the version that was live before, not the file of today").isEqualTo(6);
     } finally {
       StoredVersions.delete();
     }

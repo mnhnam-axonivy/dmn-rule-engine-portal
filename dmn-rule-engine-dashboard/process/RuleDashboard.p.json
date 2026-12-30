@@ -12,7 +12,7 @@
         "signature" : "dashboard",
         "request" : {
           "name" : "Rule dashboard",
-          "description" : "The DMN rules of the application and their versions: see what a rule decides, change it in the DMN editor and activate a version."
+          "description" : "The DMN rules of the application and their versions: see what a rule decides, change it in the DMN editor, activate a version or roll back."
         },
         "permission" : {
           "anonymous" : false,

@@ -8,6 +8,7 @@ Dialogs:
               dashboard:
                 ByProject: par son projet
                 ByUser: par {0}
+                RolledBackBy: annulée par {0}, {1}
                 RuleDashboard:
                   Activate: Activer
                   Activated: Activée
@@ -25,11 +26,16 @@ Dialogs:
                   Live: Active
                   Messages:
                     Activated: La version {1} de {0} est active. Les processus l’utilisent dès leur prochaine évaluation.
+                    NoEarlierVersion: Aucune version de {0} n’était active avant la version {1}.
                     NotActivated: 'La version {1} de {0} n’est pas activée : elle modifie les champs que les processus utilisent.'
+                    NotRolledBack: 'La version {1} de {0} n’est pas réactivée : elle modifie les champs que les processus utilisent.'
+                    RolledBack: La version {1} de {0} est de nouveau active. Les processus l’utilisent dès leur prochaine évaluation.
                   NoRules: Aucun projet de cette application ne contient de fichier DMN.
                   Project: Projet {0}
                   Refresh: Actualiser
                   Result: Résultat
+                  RollBack: Revenir en arrière
+                  RollBackHint: Réactiver la version qui était active avant la version actuelle
                   Rule: Règle
                   Source: Origine
                   Status: Statut

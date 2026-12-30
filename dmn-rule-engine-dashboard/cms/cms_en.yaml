@@ -8,6 +8,7 @@ Dialogs:
               dashboard:
                 ByProject: by its project
                 ByUser: by {0}
+                RolledBackBy: rolled back by {0}, {1}
                 RuleDashboard:
                   Activate: Activate
                   Activated: Activated
@@ -25,11 +26,16 @@ Dialogs:
                   Live: Live
                   Messages:
                     Activated: Version {1} of {0} is live. The processes use it from their next evaluation.
+                    NoEarlierVersion: No version of {0} was live before version {1}.
                     NotActivated: 'Version {1} of {0} is not activated: it changes the fields that the processes use.'
+                    NotRolledBack: 'Version {1} of {0} is not made live again: it changes the fields that the processes use.'
+                    RolledBack: Version {1} of {0} is live again. The processes use it from their next evaluation.
                   NoRules: No project of this application has a DMN file.
                   Project: Project {0}
                   Refresh: Refresh
                   Result: Result
+                  RollBack: Roll back
+                  RollBackHint: Make the version live again that was live before the live one
                   Rule: Rule
                   Source: Source
                   Status: Status

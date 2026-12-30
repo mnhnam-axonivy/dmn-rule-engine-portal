@@ -45,6 +45,14 @@ public class RuleDisplayBean {
     return StringUtils.isEmpty(user) ? "" : cms("ByUser", user);
   }
 
+  /** @return who took the version back with a rollback, and when; empty if nobody did */
+  public String rolledBack(RuleVersion version) {
+    if (version.rolledBackAt() == null) {
+      return "";
+    }
+    return cms("RolledBackBy", version.rolledBackBy(), time(version.rolledBackAt()));
+  }
+
   /** Of the version in the editor. */
   public String state(RuleEditorController editor) {
     var version = editor.getVersion();
