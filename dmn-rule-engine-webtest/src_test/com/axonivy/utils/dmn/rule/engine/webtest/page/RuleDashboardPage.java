@@ -85,4 +85,8 @@ public class RuleDashboardPage {
     version(version).$("[id$=':edit-version']").click();
     return new RuleEditorPage();
   }
+
+  public void rollBack() {
+    $("[id$=':rollback']").click();
+  }
 }
