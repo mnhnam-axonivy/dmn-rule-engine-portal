@@ -10,6 +10,9 @@ import java.util.stream.Collectors;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Named;
 
+import org.apache.commons.lang3.StringUtils;
+
+import com.axonivy.utils.dmn.rule.engine.version.RuleVersion;
 import com.axonivy.utils.dmn.rule.engine.version.VersionSource;
 import com.axonivy.utils.dmn.rule.engine.version.VersionStatus;
 
@@ -23,6 +26,23 @@ public class RuleDisplayBean {
 
   public String decisions(Rule rule) {
     return rule.decisions().stream().map(Rule.Decision::name).collect(Collectors.joining(", "));
+  }
+
+  public String live(Rule rule) {
+    return cms("VersionLabel", rule.live());
+  }
+
+  /** @return who made the version live; empty if it never was live */
+  public String activatedBy(RuleVersion version) {
+    if (version.activatedAt() == null) {
+      return "";
+    }
+    return version.activatedBy() == null ? cms("ByProject") : by(version.activatedBy());
+  }
+
+  /** @return empty without a user: the page hands over an empty text for none */
+  public String by(String user) {
+    return StringUtils.isEmpty(user) ? "" : cms("ByUser", user);
   }
 
   /** Of the version in the editor. */

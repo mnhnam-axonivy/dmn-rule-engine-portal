@@ -2,13 +2,19 @@ package com.axonivy.utils.dmn.rule.engine.dashboard;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
+import static org.junit.jupiter.params.provider.Arguments.argumentSet;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import com.axonivy.utils.dmn.rule.engine.DmnModels;
 import com.axonivy.utils.dmn.rule.engine.RuleEngine;
@@ -23,10 +29,16 @@ import com.axonivy.utils.dmn.rule.engine.version.VersionSource;
 import com.axonivy.utils.dmn.rule.engine.version.VersionStatus;
 import com.axonivy.utils.dmn.rule.engine.version.VersionStore;
 
+import ch.ivyteam.ivy.environment.Ivy;
 import ch.ivyteam.ivy.environment.IvyTest;
 
 @IvyTest
 class TestRuleDashboardController {
+
+  /** Suppliers: a provider of arguments cannot read the file of the project. */
+  private static final Supplier<String> OTHER_ROWS =
+      () -> DmnModels.discount().replace("<text>15</text>", "<text>20</text>");
+  private static final Supplier<String> OTHER_FIELDS = () -> DmnModels.TWO_DECISIONS;
 
   @AfterEach
   void useTheRealEngine_andForgetTheVersions() throws IOException {
@@ -64,14 +76,47 @@ class TestRuleDashboardController {
 
     dashboard.load();
     dashboard.setSelected(rule(dashboard, "discount"));
-    dashboard.loadVersions();
+    dashboard.showDetails();
 
     assertThat(dashboard.getSelected().versions()).isEqualTo(2);
-    assertThat(dashboard.getVersions())
+    assertThat(dashboard.getVersions()).extracting(VersionRow::version)
         .extracting(RuleVersion::version, RuleVersion::status, RuleVersion::source, RuleVersion::author,
             RuleVersion::description)
         .containsExactly(tuple(2, VersionStatus.DRAFT, VersionSource.PORTAL, "ann", "two decisions"),
             tuple(1, VersionStatus.LIVE, VersionSource.PROJECT, null, null));
+  }
+
+  @ParameterizedTest
+  @MethodSource("activations")
+  void activate_makesAVersionLive_unlessItChangesTheFields(Supplier<String> dmn, int live, List<String> fieldChanges,
+      List<Notice> notices) {
+    var dashboard = new RuleDashboardController();
+    VersionStore.current().save("discount", dmn.get(), "ann", null);
+    dashboard.setSelected(rule(dashboard, "discount"));
+    dashboard.showDetails();
+    var draft = dashboard.getVersions().get(0);
+
+    dashboard.activate(draft.version());
+
+    assertThat(draft.fieldChanges()).as("listed in the row of the version").isEqualTo(fieldChanges);
+    assertThat(dashboard.getNotices()).isEqualTo(notices);
+    assertThat(dashboard.getSelected().live()).isEqualTo(live);
+    assertThat(dashboard.getVersions()).extracting(VersionRow::version)
+        .filteredOn(version -> version.status() == VersionStatus.LIVE)
+        .extracting(RuleVersion::version, RuleVersion::activatedBy)
+        .containsExactly(tuple(live, live == 1 ? null : Ivy.session().getSessionUserName()));
+  }
+
+  @SuppressWarnings("unused")
+  static Stream<Arguments> activations() {
+    var changes = List.of("the decision 'discount' is gone", "the decision 'doubled' is new",
+        "the decision 'tripled' is new");
+    return Stream.of(
+        argumentSet("a version with other rows", OTHER_ROWS, 2, List.of(),
+            List.of(Notice.info("Version 2 of discount is live. The processes use it from their next evaluation."))),
+        argumentSet("but not a version that changes the fields", OTHER_FIELDS, 1, changes,
+            Stream.concat(Stream.of("Version 2 of discount is not activated: it changes the fields that the processes use."),
+                changes.stream()).map(Notice::error).toList()));
   }
 
   @Test

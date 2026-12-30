@@ -54,8 +54,10 @@ var RuleEditor = (function () {
     withContent(window.ruleEditorCheck);
   }
 
-  function save() {
-    withContent(window.ruleEditorSave);
+  function save(activate) {
+    withContent(function () {
+      window.ruleEditorSave([{ name: 'activate', value: activate }]);
+    });
   }
 
   function withContent(send) {

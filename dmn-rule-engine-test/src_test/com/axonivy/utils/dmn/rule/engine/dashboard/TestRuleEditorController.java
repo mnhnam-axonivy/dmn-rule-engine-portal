@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.tuple;
 import static org.junit.jupiter.params.provider.Arguments.argumentSet;
 
 import java.io.IOException;
+import java.util.List;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.AfterEach;
@@ -25,6 +27,11 @@ import ch.ivyteam.ivy.environment.IvyTest;
 
 @IvyTest
 class TestRuleEditorController {
+
+  /** Suppliers: a provider of arguments cannot read the file of the project. */
+  private static final Supplier<String> OTHER_ROWS =
+      () -> DmnModels.discount().replace("<text>15</text>", "<text>20</text>");
+  private static final Supplier<String> OTHER_FIELDS = () -> DmnModels.TWO_DECISIONS;
 
   @AfterEach
   void forgetTheVersions() throws IOException {
@@ -87,7 +94,7 @@ class TestRuleEditorController {
     editor.setDmn(DmnModels.TWO_DECISIONS);
     editor.setDescription(" Gold 20 ");
 
-    editor.save();
+    editor.save(false);
 
     assertThat(editor.isSaved()).isTrue();
     assertThat(editor.getNotices()).containsExactly(
@@ -100,12 +107,39 @@ class TestRuleEditorController {
             tuple(1, VersionStatus.LIVE, null, null));
   }
 
+  @ParameterizedTest
+  @MethodSource("activations")
+  void save_andActivate_makesTheVersionLive_unlessItChangesTheFields(Supplier<String> dmn, VersionStatus status,
+      List<Notice> notices) {
+    var editor = RuleEditorController.open("discount", 0, false);
+    editor.setDmn(dmn.get());
+
+    editor.save(true);
+
+    assertThat(editor.isSaved()).isTrue();
+    assertThat(editor.getNotices()).isEqualTo(notices);
+    assertThat(editor.getVersion()).extracting(RuleVersion::version, RuleVersion::status).containsExactly(2, status);
+    assertThat(VersionStore.current().live("discount")).map(RuleVersion::version)
+        .contains(status == VersionStatus.LIVE ? 2 : 1);
+  }
+
+  @SuppressWarnings("unused")
+  static Stream<Arguments> activations() {
+    return Stream.of(
+        argumentSet("a version with other rows", OTHER_ROWS, VersionStatus.LIVE,
+            List.of(Notice.info("Version 2 of discount is live. The processes use it from their next evaluation."))),
+        argumentSet("but not a version that changes the fields", OTHER_FIELDS, VersionStatus.DRAFT,
+            Stream.of("Version 2 of discount is saved as draft, but not activated: it changes the fields that the processes use.",
+                "the decision 'discount' is gone", "the decision 'doubled' is new", "the decision 'tripled' is new")
+                .map(Notice::warn).toList()));
+  }
+
   @Test
   void save_withoutAChange_createsNoVersion() {
     var editor = RuleEditorController.open("discount", 0, false);
     editor.setDmn(editor.getDmn().replace("\n", "\r\n"));
 
-    editor.save();
+    editor.save(false);
 
     assertThat(editor.getNotices()).containsExactly(
         Notice.info("Nothing changed: version 1 of discount has this content. No new version is created."));
@@ -117,7 +151,7 @@ class TestRuleEditorController {
     var editor = RuleEditorController.open("discount", 0, false);
     editor.setDmn(DmnModels.INVALID_FEEL);
 
-    editor.save();
+    editor.save(true);
 
     assertThat(editor.isSaved()).isFalse();
     assertThat(editor.getNotices()).first().isEqualTo(Notice.error("The rule discount has errors:"));

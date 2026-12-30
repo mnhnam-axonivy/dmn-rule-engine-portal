@@ -6,8 +6,12 @@ Dialogs:
           rule:
             engine:
               dashboard:
+                ByProject: durch ihr Projekt
+                ByUser: durch {0}
                 RuleDashboard:
-                  Author: Autor
+                  Activate: Aktivieren
+                  Activated: Aktiviert
+                  ChangesFields: 'Kann nicht live gehen, sie ändert die Felder der Regel:'
                   Close: Schließen
                   Created: Erstellt
                   Decision: Entscheidung
@@ -18,6 +22,10 @@ Dialogs:
                   EditVersion: Aus dieser Version eine neue machen
                   Inputs: Eingaben
                   Intro: 'Die DMN-Regeln dieser Applikation: die .dmn-Dateien ihrer Projekte. Klicken Sie auf eine Regel, um zu sehen, was sie entscheidet, und ihre Versionen.'
+                  Live: Live
+                  Messages:
+                    Activated: Version {1} von {0} ist live. Die Prozesse verwenden sie ab ihrer nächsten Auswertung.
+                    NotActivated: 'Version {1} von {0} wurde nicht aktiviert: Sie ändert die Felder, die die Prozesse verwenden.'
                   NoRules: Kein Projekt dieser Applikation hat eine DMN-Datei.
                   Project: Projekt {0}
                   Refresh: Aktualisieren
@@ -42,15 +50,19 @@ Dialogs:
                   LeaveWithUnsavedChanges: Ihre Änderungen sind nicht gespeichert. Den Editor trotzdem schließen?
                   Messages:
                     Invalid: 'Die Regel {0} hat Fehler:'
+                    KeptAsDraft: 'Version {1} von {0} ist als Entwurf gespeichert, aber nicht aktiviert: Sie ändert die Felder, die die Prozesse verwenden.'
                     MoreFindings: '… und {0} weitere Befunde.'
                     NoChange: 'Nichts geändert: Version {1} von {0} hat diesen Inhalt. Es wird keine neue Version erstellt.'
                     NoModel: Kein Projekt dieser Applikation hat eine Regel {0}.
                     NoVersion: Die Regel {0} hat keine Version {1}.
                     SavedDraft: Version {1} von {0} ist als Entwurf gespeichert. Die Prozesse verwenden weiterhin die Live-Version.
+                    SavedLive: Version {1} von {0} ist live. Die Prozesse verwenden sie ab ihrer nächsten Auswertung.
                     Valid: Die Regel {0} ist gültig.
                   ReadOnly: Schreibgeschützt
+                  SaveAndActivate: Speichern und aktivieren
+                  SaveAndActivateHint: 'Eine neue Version speichern und aktivieren: Die Prozesse verwenden sie ab ihrer nächsten Auswertung'
                   SaveAsDraft: Als Entwurf speichern
-                  SaveAsDraftHint: Eine neue Version speichern. Die Prozesse verwenden weiterhin die Live-Version.
+                  SaveAsDraftHint: Eine neue Version speichern, ohne sie zu aktivieren. Die Prozesse verwenden weiterhin die Live-Version.
                   Title: Regel {0}
                   UnsavedChanges: Ungespeicherte Änderungen
                 Source:

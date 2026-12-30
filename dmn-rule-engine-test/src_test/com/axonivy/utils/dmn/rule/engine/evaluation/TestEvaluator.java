@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -22,6 +23,8 @@ import com.axonivy.utils.dmn.rule.engine.core.entity.DmnMessage;
 import com.axonivy.utils.dmn.rule.engine.core.exception.RuleEngineException;
 import com.axonivy.utils.dmn.rule.engine.core.exception.RuleEngineException.ErrorCode;
 import com.axonivy.utils.dmn.rule.engine.project.DmnFileLoader;
+import com.axonivy.utils.dmn.rule.engine.version.StoredVersions;
+import com.axonivy.utils.dmn.rule.engine.version.VersionStore;
 
 import ch.ivyteam.ivy.environment.IvyTest;
 import ch.ivyteam.ivy.project.model.basic.BasicProject;
@@ -73,6 +76,28 @@ class TestEvaluator {
             "The model has no decision 'bonus'. Its decisions are: doubled, tripled"),
         argumentSet("a decision that fails", "table", "size", ErrorCode.EVALUATION_FAILED,
             "Decision 'size' of model 'table' failed: UNIQUE hit policy decision tables can only have one"));
+  }
+
+  @Test
+  void evaluate_usesTheLiveVersion_ifAUserActivatedIt() throws IOException {
+    var store = VersionStore.current();
+    try (var loader = loader()) {
+      store.syncProjectFile("numbers", DmnModels.TWO_DECISIONS.replace("a * 2", "a * 3"));
+      assertThat(doubled(loader)).as("the file of the project decides, also one that is newer than its version")
+          .isEqualTo(4);
+
+      var draft = store.save("numbers", DmnModels.TWO_DECISIONS.replace("a * 2", "a * 5"), "ann", null);
+      assertThat(doubled(loader)).as("a draft does not decide").isEqualTo(4);
+
+      store.activate("numbers", draft.version(), "ann");
+      assertThat(doubled(loader)).isEqualTo(10);
+    } finally {
+      StoredVersions.delete();
+    }
+  }
+
+  private static Object doubled(DmnFileLoader loader) {
+    return Evaluator.evaluate(RuleEngine.client(), loader, "numbers", "doubled", Map.of("a", 2)).result();
   }
 
   private DmnFileLoader loader() throws IOException {

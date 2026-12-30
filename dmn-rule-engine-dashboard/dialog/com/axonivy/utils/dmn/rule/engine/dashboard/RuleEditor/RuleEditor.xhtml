@@ -29,9 +29,12 @@
           <p:commandButton id="check" type="button" icon="pi pi-check" styleClass="ui-button-outlined rule-editor-action"
             value="#{ivy.cms.co(cms.concat('Check'))}" title="#{ivy.cms.co(cms.concat('CheckHint'))}"
             onclick="RuleEditor.check()" rendered="#{not data.editor.readOnly}" />
-          <p:commandButton id="save-draft" type="button" icon="pi pi-file-edit" styleClass="rule-editor-action"
+          <p:commandButton id="save-draft" type="button" icon="pi pi-file-edit" styleClass="ui-button-outlined rule-editor-action"
             value="#{ivy.cms.co(cms.concat('SaveAsDraft'))}" title="#{ivy.cms.co(cms.concat('SaveAsDraftHint'))}"
-            onclick="RuleEditor.save()" rendered="#{not data.editor.readOnly}" />
+            onclick="RuleEditor.save(false)" rendered="#{not data.editor.readOnly}" />
+          <p:commandButton id="save-activate" type="button" icon="pi pi-save" styleClass="rule-editor-action"
+            value="#{ivy.cms.co(cms.concat('SaveAndActivate'))}" title="#{ivy.cms.co(cms.concat('SaveAndActivateHint'))}"
+            onclick="RuleEditor.save(true)" rendered="#{not data.editor.readOnly}" />
           <p:commandButton id="close" type="button" icon="pi pi-times" styleClass="ui-button-flat"
             value="#{ivy.cms.co(cms.concat('Close'))}" onclick="RuleEditor.close()" />
         </div>
@@ -48,7 +51,8 @@
           styleClass="rule-editor-dmn hidden" />
         <p:remoteCommand name="ruleEditorCheck" actionListener="#{data.editor.check}" process="@this dmn"
           update="notices" oncomplete="RuleEditor.done()" rendered="#{not data.editor.readOnly}" />
-        <p:remoteCommand name="ruleEditorSave" actionListener="#{data.editor.save}" process="@this dmn description"
+        <p:remoteCommand name="ruleEditorSave" actionListener="#{data.editor.save(param['activate'] eq 'true')}"
+          process="@this dmn description"
           update="notices state description" oncomplete="RuleEditor.done()" rendered="#{not data.editor.readOnly}" />
         <p:remoteCommand name="ruleEditorClose" actionListener="#{logic.close}" process="@this" />
       </h:form>
