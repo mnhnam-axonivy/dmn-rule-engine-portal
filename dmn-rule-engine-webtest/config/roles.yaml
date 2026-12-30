@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/roles.json
+# The role of the Portal: this project is deployed before the Portal, and its user needs the role.
+Roles:
+  - Id: AXONIVY_PORTAL_ADMIN
+    Name: Portal Admin
