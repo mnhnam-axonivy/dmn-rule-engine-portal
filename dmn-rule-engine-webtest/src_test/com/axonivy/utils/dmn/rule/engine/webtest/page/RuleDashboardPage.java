@@ -37,6 +37,11 @@ public class RuleDashboardPage {
     $("[id$=':refresh']").click();
   }
 
+  public RuleEditorPage view(String rule) {
+    rule(rule).$("[id$=':view']").click();
+    return new RuleEditorPage();
+  }
+
   public SelenideElement showDetails(String rule) {
     ruleNames().findBy(exactText(rule)).click();
     return details().shouldBe(visible);
