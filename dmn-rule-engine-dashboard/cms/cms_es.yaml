@@ -6,8 +6,12 @@ Dialogs:
           rule:
             engine:
               dashboard:
+                ByProject: por su proyecto
+                ByUser: por {0}
                 RuleDashboard:
-                  Author: Autor
+                  Activate: Activar
+                  Activated: Activada
+                  ChangesFields: 'No puede activarse, cambia los campos de la regla:'
                   Close: Cerrar
                   Created: Creada
                   Decision: Decisión
@@ -18,6 +22,10 @@ Dialogs:
                   EditVersion: Crear una versión nueva a partir de esta
                   Inputs: Entradas
                   Intro: 'Las reglas DMN de esta aplicación: los archivos .dmn de sus proyectos. Haga clic en una regla para ver qué decide y sus versiones.'
+                  Live: Activa
+                  Messages:
+                    Activated: La versión {1} de {0} está activa. Los procesos la usan a partir de su próxima evaluación.
+                    NotActivated: 'La versión {1} de {0} no se ha activado: cambia los campos que usan los procesos.'
                   NoRules: Ningún proyecto de esta aplicación tiene un archivo DMN.
                   Project: Proyecto {0}
                   Refresh: Actualizar
@@ -42,15 +50,19 @@ Dialogs:
                   LeaveWithUnsavedChanges: Sus cambios no están guardados. ¿Cerrar el editor de todos modos?
                   Messages:
                     Invalid: 'La regla {0} tiene errores:'
+                    KeptAsDraft: 'La versión {1} de {0} está guardada como borrador, pero no activada: cambia los campos que usan los procesos.'
                     MoreFindings: '… y {0} hallazgos más.'
                     NoChange: 'Nada ha cambiado: la versión {1} de {0} tiene este contenido. No se crea ninguna versión nueva.'
                     NoModel: Ningún proyecto de esta aplicación tiene una regla {0}.
                     NoVersion: La regla {0} no tiene la versión {1}.
                     SavedDraft: La versión {1} de {0} está guardada como borrador. Los procesos siguen usando la versión activa.
+                    SavedLive: La versión {1} de {0} está activa. Los procesos la usan a partir de su próxima evaluación.
                     Valid: La regla {0} es válida.
                   ReadOnly: Solo lectura
+                  SaveAndActivate: Guardar y activar
+                  SaveAndActivateHint: 'Guardar una versión nueva y activarla: los procesos la usan a partir de su próxima evaluación'
                   SaveAsDraft: Guardar como borrador
-                  SaveAsDraftHint: Guardar una versión nueva. Los procesos siguen usando la versión activa.
+                  SaveAsDraftHint: Guardar una versión nueva sin activarla. Los procesos siguen usando la versión activa.
                   Title: Regla {0}
                   UnsavedChanges: Cambios sin guardar
                 Source:

@@ -6,8 +6,12 @@ Dialogs:
           rule:
             engine:
               dashboard:
+                ByProject: by its project
+                ByUser: by {0}
                 RuleDashboard:
-                  Author: Author
+                  Activate: Activate
+                  Activated: Activated
+                  ChangesFields: 'Cannot go live, it changes the fields of the rule:'
                   Close: Close
                   Created: Created
                   Decision: Decision
@@ -18,6 +22,10 @@ Dialogs:
                   EditVersion: Change this version into a new one
                   Inputs: Inputs
                   Intro: 'The DMN rules of this application: the .dmn files of its projects. Click a rule to see what it decides, and its versions.'
+                  Live: Live
+                  Messages:
+                    Activated: Version {1} of {0} is live. The processes use it from their next evaluation.
+                    NotActivated: 'Version {1} of {0} is not activated: it changes the fields that the processes use.'
                   NoRules: No project of this application has a DMN file.
                   Project: Project {0}
                   Refresh: Refresh
@@ -42,15 +50,19 @@ Dialogs:
                   LeaveWithUnsavedChanges: Your changes are not saved. Close the editor anyway?
                   Messages:
                     Invalid: 'The rule {0} has errors:'
+                    KeptAsDraft: 'Version {1} of {0} is saved as draft, but not activated: it changes the fields that the processes use.'
                     MoreFindings: '… and {0} more findings.'
                     NoChange: 'Nothing changed: version {1} of {0} has this content. No new version is created.'
                     NoModel: No project of this application has a rule {0}.
                     NoVersion: The rule {0} has no version {1}.
                     SavedDraft: Version {1} of {0} is saved as draft. The processes keep using the live version.
+                    SavedLive: Version {1} of {0} is live. The processes use it from their next evaluation.
                     Valid: The rule {0} is valid.
                   ReadOnly: Read-only
+                  SaveAndActivate: Save and activate
+                  SaveAndActivateHint: 'Store a new version and make it live: the processes use it from their next evaluation'
                   SaveAsDraft: Save as draft
-                  SaveAsDraftHint: Store a new version. The processes keep using the live version.
+                  SaveAsDraftHint: Store a new version without making it live. The processes keep using the live version.
                   Title: Rule {0}
                   UnsavedChanges: Unsaved changes
                 Source:

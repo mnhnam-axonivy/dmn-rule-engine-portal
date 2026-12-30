@@ -9,6 +9,7 @@ import com.axonivy.utils.dmn.rule.engine.core.exception.RuleEngineException;
 import com.axonivy.utils.dmn.rule.engine.core.exception.RuleEngineException.ErrorCode;
 import com.axonivy.utils.dmn.rule.engine.project.DmnFile;
 import com.axonivy.utils.dmn.rule.engine.project.DmnFileLoader;
+import com.axonivy.utils.dmn.rule.engine.version.VersionStore;
 
 public final class Evaluator {
 
@@ -24,9 +25,15 @@ public final class Evaluator {
     return evaluate(client, file(loader, model), decision, input);
   }
 
+  /** The file of the project, with the DMN of the live version if a user activated one. */
   public static DmnFile file(DmnFileLoader loader, String model) {
-    return loader.find(model)
+    var file = loader.find(model)
         .orElseThrow(() -> refused(ErrorCode.MODEL_NOT_FOUND, Errors.MODEL_NOT_FOUND.formatted(model)));
+    var store = VersionStore.current();
+    return store.live(model)
+        .filter(live -> live.activatedBy() != null)
+        .map(live -> new DmnFile(model, file.project(), store.content(model, live.version())))
+        .orElse(file);
   }
 
   public static EvaluateResponse evaluate(RuleEngineClient client, DmnFile file, String decision,

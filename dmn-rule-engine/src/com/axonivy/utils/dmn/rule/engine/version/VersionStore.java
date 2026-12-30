@@ -5,7 +5,6 @@ import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -16,7 +15,8 @@ import com.axonivy.utils.dmn.rule.engine.utils.JsonUtils;
 import ch.ivyteam.ivy.scripting.objects.File;
 
 /**
- * The versions of the rules of an application, in its file area. The file of the project is a version of its rule.
+ * The versions of the rules of an application, in its file area. The file of the project is a version of its rule. One
+ * version of a rule is live: the processes decide with it.
  * <pre>
  * dmn-rule-engine/discount/versions.json
  * dmn-rule-engine/discount/1.dmn
@@ -63,6 +63,10 @@ public final class VersionStore {
     return List.of(JsonUtils.fromJson(read(index), RuleVersion[].class));
   }
 
+  public Optional<RuleVersion> live(String model) {
+    return live(versions(model));
+  }
+
   public String content(String model, int version) {
     var file = dmn(model, version);
     if (!Files.isRegularFile(file)) {
@@ -87,7 +91,22 @@ public final class VersionStore {
     }
   }
 
-  /** The file of the project is a version of its rule, and the live one. */
+  /** Makes a version live and retires the live one. A version that is live stays as it is. */
+  public RuleVersion activate(String model, int version, String user) {
+    synchronized (CHANGES) {
+      var versions = versions(model);
+      var target = versions.stream()
+          .filter(each -> each.version() == version)
+          .findFirst()
+          .orElseThrow(() -> new RuleEngineException(Errors.NO_VERSION.formatted(model, version)));
+      return target.status() == VersionStatus.LIVE ? target : goLive(model, versions, target, user);
+    }
+  }
+
+  /**
+   * The file of the project is a version of its rule. It is the live one, until a user activates a version: from then
+   * on a changed file is one more draft.
+   */
   public void syncProjectFile(String model, String dmn) {
     synchronized (CHANGES) {
       var versions = new ArrayList<>(versions(model));
@@ -95,26 +114,42 @@ public final class VersionStore {
       var known = versions.stream()
           .filter(each -> each.source() == VersionSource.PROJECT && content(model, each.version()).equals(wanted))
           .findFirst();
-      if (known.filter(each -> each.status() == VersionStatus.LIVE).isPresent()) {
+      var projectDecides = live(versions).map(live -> live.activatedBy() == null).orElse(true);
+      if (known.isPresent() && (!projectDecides || known.get().status() == VersionStatus.LIVE)) {
         return;
       }
-      var file = known.orElseGet(() -> add(model, versions, dmn, VersionSource.PROJECT, null, null)).version();
-      writeIndex(model, versions.stream().map(each -> each.with(statusBeside(each, file))).toList());
+      var file = known.orElseGet(() -> add(model, versions, dmn, VersionSource.PROJECT, null, null));
+      if (projectDecides) {
+        goLive(model, versions, file, null);
+      } else {
+        writeIndex(model, versions);
+      }
     }
   }
 
-  private static VersionStatus statusBeside(RuleVersion version, int live) {
-    if (version.version() == live) {
-      return VersionStatus.LIVE;
+  /** @param user null if the project makes its file live */
+  private RuleVersion goLive(String model, List<RuleVersion> versions, RuleVersion target, String user) {
+    var live = target.live(user, live(versions).map(RuleVersion::version).orElse(null));
+    writeIndex(model, versions.stream().map(each -> besideLive(each, live)).toList());
+    return live;
+  }
+
+  private static RuleVersion besideLive(RuleVersion version, RuleVersion live) {
+    if (version.version() == live.version()) {
+      return live;
     }
-    return version.status() == VersionStatus.LIVE ? VersionStatus.RETIRED : version.status();
+    return version.status() == VersionStatus.LIVE ? version.retired() : version;
+  }
+
+  private static Optional<RuleVersion> live(List<RuleVersion> versions) {
+    return versions.stream().filter(each -> each.status() == VersionStatus.LIVE).findFirst();
   }
 
   /** As a draft. The file first: a version that is listed always has its file. */
   private RuleVersion add(String model, List<RuleVersion> versions, String dmn, VersionSource source, String author,
       String description) {
     var number = versions.isEmpty() ? 1 : versions.get(0).version() + 1;
-    var added = new RuleVersion(number, VersionStatus.DRAFT, source, author, description, Instant.now());
+    var added = RuleVersion.draft(number, source, author, description);
     write(dmn(model, number), unixLines(dmn));
     versions.add(0, added);
     return added;

@@ -6,7 +6,7 @@ Halten Sie die Geschäftsregeln Ihrer Prozesse in [DMN](https://www.omg.org/dmn/
 
 - **Business Rule element:** ein Prozesselement, das eine Entscheidung mit Ihren Prozessdaten auswertet und das Ergebnis zurückschreibt.
 - **Java-API:** `RuleEngine.evaluate` wertet eine Entscheidung aus Ihrem eigenen Code aus.
-- **Regel-Dashboard:** Sehen Sie die DMN-Regeln Ihrer Applikation und was jede Regel entscheidet, und speichern Sie neue Versionen einer Regel im DMN-Editor von Apache KIE, auch im Axon Ivy Portal.
+- **Regel-Dashboard:** Sehen Sie die DMN-Regeln Ihrer Applikation und was jede Regel entscheidet, und ändern Sie eine Regel zur Laufzeit im DMN-Editor von Apache KIE, mit Versionen, die Sie aktivieren, auch im Axon Ivy Portal.
 - **Klare Fehler:** Jeder Fehler ist ein BPMN-Fehler, dessen Code mit `rule:engine` beginnt. Ein Error Boundary Event fängt also alle ab.
 
 ## Demo
@@ -87,21 +87,24 @@ response.messages();   // Warnungen der Engine, zum Beispiel dass keine Regel zu
 - Das Modell ist eine DMN-Datei des Projekts, wie beim Business Rule element. Ausgewertet werden nur die angefragte Entscheidung und die Entscheidungen, die sie braucht.
 - Ein Fehler ist eine `RuleEngineException`, deren `code()` `MODEL_NOT_FOUND`, `INVALID_MODEL`, `DECISION_NOT_FOUND` oder `EVALUATION_FAILED` ist.
 
-### Die Regeln einer Applikation sehen
+### Die Regeln einer Applikation verwalten
 
-Das Projekt `dmn-rule-engine-dashboard` ist ein Dashboard für die Regeln einer Applikation.
+Das Projekt `dmn-rule-engine-dashboard` ist ein Dashboard für die Regeln einer Applikation. Damit ändern Sie eine Regel auf einer laufenden Axon Ivy Engine, ohne ihr Projekt erneut zu deployen.
 
-1. Deployen Sie das Projekt in die Applikation der Projekte, deren Regeln es zeigt.
+1. Deployen Sie das Projekt in die Applikation der Projekte, deren Regeln es verwaltet.
 2. Geben Sie den Benutzern, die die Regeln sehen und ändern dürfen, die Rolle `DMN_RULE_ADMIN`.
 3. Starten Sie **Rule dashboard**.
 
-- Das Dashboard listet jede `.dmn`-Datei der Projekte der Applikation auf, mit ihrem Projekt und ihren Entscheidungen. Die Liste lässt sich nach Namen filtern, sortieren und aktualisieren.
+- Das Dashboard listet jede `.dmn`-Datei der Projekte der Applikation auf, mit ihrem Projekt, ihren Entscheidungen und der Version, die live ist. Die Liste lässt sich nach Namen filtern, sortieren und aktualisieren.
 - Ein Klick auf eine Regel zeigt ihre Details: jede Entscheidung mit ihren Eingaben und deren Typen sowie dem Typ ihres Ergebnisses.
 - Eine Datei, die die DMN-Engine nicht lesen kann, ist in der Liste markiert, mit dem Grund.
 - **View** zeigt die Entscheidungstabelle einer Regel im DMN-Editor von Apache KIE, schreibgeschützt. **Close** zeigt wieder die Liste.
-- **Edit** öffnet eine Regel im Editor. Mit **Check** prüft die DMN-Engine die Regel, ohne sie zu speichern. **Save as draft** speichert eine neue Version, auf Wunsch mit einer Beschreibung. Die Prozesse verwenden die Regel wie zuvor.
+- **Edit** öffnet eine Regel im Editor. Mit **Check** prüft die DMN-Engine die Regel, ohne sie zu speichern. **Save as draft** speichert eine neue Version, auf Wunsch mit einer Beschreibung. Die Prozesse verwenden weiterhin die Live-Version.
 - Eine Regel mit Fehlern wird nicht gespeichert, eine Regel ohne Änderung ebenfalls nicht.
-- Die Details einer Regel listen ihre Versionen auf, die neueste zuerst: Version, Status, Herkunft (Projekt oder Portal), Autor, Erstellungszeit und Beschreibung. Die `.dmn`-Datei des Projekts ist die erste Version. **View** und **Edit** öffnen jede Version.
+- Die Details einer Regel listen ihre Versionen auf, die neueste zuerst: Version, Status, Herkunft (Projekt oder Portal), Autor, Erstellungszeit und Beschreibung. Die `.dmn`-Datei des Projekts ist die erste Version und die Live-Version. **View** und **Edit** öffnen jede Version.
+- **Activate** macht eine Version live und löst die bisherige Live-Version ab. Die Prozesse verwenden die Live-Version ab ihrer nächsten Auswertung. Die Details zeigen, wer eine Version live gemacht hat und wann. **Save and activate** im Editor erledigt beide Schritte.
+- Eine Version kann nicht live gehen, wenn sie die Felder ändert, die die Prozesse zuordnen, verglichen mit der `.dmn`-Datei des Projekts: eine Entscheidung hinzugefügt oder entfernt; eine Eingabe oder das Ergebnis einer Entscheidung hinzugefügt, entfernt oder von anderem Typ; eine neue Eingabe des Modells, die keine Entscheidung braucht. Eine solche Version bleibt ein Entwurf, und das Dashboard listet auf, was sie ändert.
+- Sobald Sie eine Version aktiviert haben, bleibt die Live-Version live, wenn ihr Projekt erneut deployt wird: Eine geänderte `.dmn`-Datei ist eine neue Version, die Sie aktivieren können.
 - Die Versionen sind Dateien der Applikation, im Ordner `dmn-rule-engine` ihrer Dateien.
 - Das Axon Ivy Portal dieses Repositorys zeigt das Dashboard in seinen **Admin Settings**, im Tab **Rule Management**, einem Administrator mit der Rolle `DMN_RULE_ADMIN`.
 
@@ -128,9 +131,11 @@ Das Projekt `dmn-rule-engine-dashboard` ist ein Dashboard für die Regeln einer 
 - Ein Aufruf der DMN-Engine hat noch kein Zeitlimit, und fehlgeschlagene Aufrufe werden nicht protokolliert.
 - Ergebnisse werden noch nicht streng geprüft: Eine Dezimalzahl für ein Feld mit ganzen Zahlen wird abgeschnitten (aus 3,7 wird 3), und eine Zahl für ein Datumsfeld wird ein Datum.
 - Die Axon Ivy Typen `Date`, `Time` und `DateTime` sowie `java.util.Date` werden noch nicht unterstützt.
-- Die Regeln ändern sich mit dem Projekt: Auf einer Axon Ivy Engine deployen Sie das Projekt erneut, um eine Regel zu ändern. Im Designer verwendet die nächste Auswertung die gespeicherte Datei.
+- Ohne das Dashboard ändern sich die Regeln mit dem Projekt: Auf einer Axon Ivy Engine deployen Sie das Projekt erneut, um eine Regel zu ändern. Im Designer verwendet die nächste Auswertung die gespeicherte Datei.
 - Jede Auswertung liest und kompiliert das Modell erneut, und das Business Rule element kompiliert es zweimal.
 - Nur die Dateien direkt im Ordner `dmn` werden gefunden, nicht die in seinen Unterordnern.
 - Für die Eingaben und Ergebnisse werden nur Axon Ivy Datenklassen unterstützt, keine Objekte einfacher Java-Klassen.
 - Ein Modell, das eine andere DMN-Datei importiert, wird mit `rule:engine:dmn:invalid_model` abgelehnt.
-- Das Dashboard zeigt eine Regel einmal: Haben zwei Projekte einer Applikation eine DMN-Datei desselben Namens, zeigt es die des ersten Projekts.
+- Das Dashboard unterscheidet die Regeln nach dem Namen des Modells: Haben zwei Projekte einer Applikation eine DMN-Datei desselben Namens, zeigt es die des ersten Projekts, und beide Projekte entscheiden mit der Version, die Sie aktivieren.
+- Das Dashboard hat keinen Freigabeschritt: Ein Benutzer mit der Rolle `DMN_RULE_ADMIN` aktiviert eine Version allein.
+- Das Dashboard nennt die geänderten Felder einer Version auf Englisch.

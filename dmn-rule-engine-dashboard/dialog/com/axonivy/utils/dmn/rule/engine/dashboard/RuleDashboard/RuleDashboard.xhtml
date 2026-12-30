@@ -20,7 +20,7 @@
         <p:dataTable id="rules" widgetVar="rulesTable" value="#{data.dashboard.rules}" var="rule" rowKey="#{rule.name}"
           filteredValue="#{data.dashboard.filteredRules}" selectionMode="single" selection="#{data.dashboard.selected}"
           emptyMessage="#{ivy.cms.co(cms.concat('NoRules'))}" rendered="#{empty data.dashboard.problem}">
-          <p:ajax event="rowSelect" listener="#{data.dashboard.loadVersions}" update=":details-form"
+          <p:ajax event="rowSelect" listener="#{data.dashboard.showDetails}" update=":details-form"
             oncomplete="PF('detailsDialog').show()" />
           <p:column headerText="#{ivy.cms.co(cms.concat('Rule'))}" sortBy="#{rule.name}" filterBy="#{rule.name}"
             filterMatchMode="contains">
@@ -34,6 +34,9 @@
               <span class="pi pi-exclamation-triangle mr-2" title="#{ivy.cms.co(cms.concat('Unreadable'))}" />
               <h:outputText value="#{rule.problem}" />
             </h:panelGroup>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co(cms.concat('Live'))}" styleClass="w-8rem">
+            <h:outputText value="#{ruleDisplayBean.live(rule)}" styleClass="font-medium" />
           </p:column>
           <p:column headerText="#{ivy.cms.co(cms.concat('Versions'))}" styleClass="w-8rem">
             <h:outputText value="#{rule.versions}" />
@@ -50,7 +53,7 @@
       </h:form>
 
       <p:dialog id="details-dialog" widgetVar="detailsDialog" header="#{ivy.cms.co(cms.concat('Details'))}"
-        modal="true" responsive="true" fitViewport="true" closeOnEscape="true" resizable="false" width="64rem"
+        modal="true" responsive="true" fitViewport="true" closeOnEscape="true" resizable="false" width="76rem"
         onHide="PF('rulesTable').unselectAllRows()">
         <h:form id="details-form">
           <div class="text-lg font-semibold">#{data.dashboard.selected.name}</div>
@@ -75,33 +78,49 @@
           </p:dataTable>
 
           <div class="mt-4 mb-2 font-semibold">#{ivy.cms.co(cms.concat('Versions'))}</div>
-          <p:dataTable id="versions" value="#{data.dashboard.versions}" var="version" rowKey="#{version.version}">
-            <p:column headerText="#{ivy.cms.co(cms.concat('Version'))}" styleClass="w-6rem">
-              <h:outputText value="#{version.version}" styleClass="font-medium" />
+          <ui:repeat value="#{data.dashboard.notices}" var="notice">
+            <p:staticMessage severity="#{notice.severity}" summary="#{notice.text}" styleClass="w-full mt-0 mb-2" />
+          </ui:repeat>
+          <p:dataTable id="versions" value="#{data.dashboard.versions}" var="row" rowKey="#{row.version.version}">
+            <p:column headerText="#{ivy.cms.co(cms.concat('Version'))}" styleClass="w-5rem">
+              <h:outputText value="#{row.version.version}" styleClass="font-medium" />
             </p:column>
-            <p:column headerText="#{ivy.cms.co(cms.concat('Status'))}">
-              <h:outputText value="#{ruleDisplayBean.status(version.status)}"
-                styleClass="#{ruleDisplayBean.statusClass(version.status)}" />
+            <p:column headerText="#{ivy.cms.co(cms.concat('Status'))}" styleClass="w-7rem">
+              <h:outputText value="#{ruleDisplayBean.status(row.version.status)}"
+                styleClass="#{ruleDisplayBean.statusClass(row.version.status)}" />
             </p:column>
-            <p:column headerText="#{ivy.cms.co(cms.concat('Source'))}">
-              <h:outputText value="#{ruleDisplayBean.source(version.source)}" />
+            <p:column headerText="#{ivy.cms.co(cms.concat('Source'))}" styleClass="w-7rem">
+              <h:outputText value="#{ruleDisplayBean.source(row.version.source)}" />
             </p:column>
-            <p:column headerText="#{ivy.cms.co(cms.concat('Author'))}">
-              <h:outputText value="#{version.author}" />
+            <p:column headerText="#{ivy.cms.co(cms.concat('Created'))}" styleClass="w-11rem">
+              <h:outputText value="#{ruleDisplayBean.time(row.version.createdAt)}" />
+              <span class="block text-sm text-color-secondary">#{ruleDisplayBean.by(row.version.author)}</span>
             </p:column>
-            <p:column headerText="#{ivy.cms.co(cms.concat('Created'))}">
-              <h:outputText value="#{ruleDisplayBean.time(version.createdAt)}" />
+            <p:column headerText="#{ivy.cms.co(cms.concat('Activated'))}" styleClass="w-11rem">
+              <h:outputText value="#{ruleDisplayBean.time(row.version.activatedAt)}" />
+              <span class="block text-sm text-color-secondary">#{ruleDisplayBean.activatedBy(row.version)}</span>
             </p:column>
             <p:column headerText="#{ivy.cms.co(cms.concat('Description'))}">
-              <h:outputText value="#{version.description}" />
+              <h:outputText value="#{row.version.description}" />
+              <h:panelGroup layout="block" styleClass="text-sm text-red-600" rendered="#{not empty row.fieldChanges}">
+                <span class="block font-medium">#{ivy.cms.co(cms.concat('ChangesFields'))}</span>
+                <ui:repeat value="#{row.fieldChanges}" var="change">
+                  <span class="block">#{change}</span>
+                </ui:repeat>
+              </h:panelGroup>
             </p:column>
-            <p:column styleClass="w-8rem text-right white-space-nowrap">
+            <p:column styleClass="w-10rem text-right white-space-nowrap">
+              <p:commandButton id="activate" icon="pi pi-play" styleClass="ui-button-flat ui-button-rounded"
+                title="#{ivy.cms.co(cms.concat('Activate'))}" ariaLabel="#{ivy.cms.co(cms.concat('Activate'))}"
+                disabled="#{not empty row.fieldChanges}" rendered="#{row.version.status ne 'LIVE'}"
+                actionListener="#{data.dashboard.activate(row.version)}" process="@this" update="@form :form"
+                oncomplete="if (PrimeFaces.widgets.rulesTable) PF('rulesTable').filter()" />
               <p:commandButton id="view-version" icon="pi pi-eye" styleClass="ui-button-flat ui-button-rounded"
                 title="#{ivy.cms.co(cms.concat('ViewVersion'))}" ariaLabel="#{ivy.cms.co(cms.concat('ViewVersion'))}"
-                actionListener="#{logic.open(data.dashboard.selected.name, version.version, true)}" process="@this" />
+                actionListener="#{logic.open(data.dashboard.selected.name, row.version.version, true)}" process="@this" />
               <p:commandButton id="edit-version" icon="pi pi-pencil" styleClass="ui-button-flat ui-button-rounded"
                 title="#{ivy.cms.co(cms.concat('EditVersion'))}" ariaLabel="#{ivy.cms.co(cms.concat('EditVersion'))}"
-                actionListener="#{logic.open(data.dashboard.selected.name, version.version, false)}" process="@this" />
+                actionListener="#{logic.open(data.dashboard.selected.name, row.version.version, false)}" process="@this" />
             </p:column>
           </p:dataTable>
 

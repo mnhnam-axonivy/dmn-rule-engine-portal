@@ -99,6 +99,10 @@ public class RuleEditorPage {
     saveAsDraftButton().click();
   }
 
+  public void saveAndActivate() {
+    $("[id$=':save-activate']").click();
+  }
+
   public void close() {
     $("[id$=':close']").click();
   }

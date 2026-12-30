@@ -6,8 +6,12 @@ Dialogs:
           rule:
             engine:
               dashboard:
+                ByProject: par son projet
+                ByUser: par {0}
                 RuleDashboard:
-                  Author: Auteur
+                  Activate: Activer
+                  Activated: Activée
+                  ChangesFields: 'Ne peut pas être activée, elle modifie les champs de la règle :'
                   Close: Fermer
                   Created: Créée
                   Decision: Décision
@@ -18,6 +22,10 @@ Dialogs:
                   EditVersion: Créer une nouvelle version à partir de celle-ci
                   Inputs: Entrées
                   Intro: 'Les règles DMN de cette application : les fichiers .dmn de ses projets. Cliquez sur une règle pour voir ce qu’elle décide et ses versions.'
+                  Live: Active
+                  Messages:
+                    Activated: La version {1} de {0} est active. Les processus l’utilisent dès leur prochaine évaluation.
+                    NotActivated: 'La version {1} de {0} n’est pas activée : elle modifie les champs que les processus utilisent.'
                   NoRules: Aucun projet de cette application ne contient de fichier DMN.
                   Project: Projet {0}
                   Refresh: Actualiser
@@ -42,15 +50,19 @@ Dialogs:
                   LeaveWithUnsavedChanges: Vos modifications ne sont pas enregistrées. Fermer l’éditeur quand même ?
                   Messages:
                     Invalid: 'La règle {0} contient des erreurs :'
+                    KeptAsDraft: 'La version {1} de {0} est enregistrée comme brouillon, mais pas activée : elle modifie les champs que les processus utilisent.'
                     MoreFindings: '… et {0} autres constats.'
                     NoChange: 'Rien n’a changé : la version {1} de {0} a ce contenu. Aucune nouvelle version n’est créée.'
                     NoModel: Aucun projet de cette application ne contient de règle {0}.
                     NoVersion: La version {1} de la règle {0} est introuvable.
                     SavedDraft: La version {1} de {0} est enregistrée comme brouillon. Les processus continuent d’utiliser la version active.
+                    SavedLive: La version {1} de {0} est active. Les processus l’utilisent dès leur prochaine évaluation.
                     Valid: La règle {0} est valide.
                   ReadOnly: Lecture seule
+                  SaveAndActivate: Enregistrer et activer
+                  SaveAndActivateHint: 'Enregistrer une nouvelle version et l’activer : les processus l’utilisent dès leur prochaine évaluation'
                   SaveAsDraft: Enregistrer comme brouillon
-                  SaveAsDraftHint: Enregistrer une nouvelle version. Les processus continuent d’utiliser la version active.
+                  SaveAsDraftHint: Enregistrer une nouvelle version sans l’activer. Les processus continuent d’utiliser la version active.
                   Title: Règle {0}
                   UnsavedChanges: Modifications non enregistrées
                 Source:

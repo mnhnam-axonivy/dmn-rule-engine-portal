@@ -6,8 +6,12 @@ Dialogs:
           rule:
             engine:
               dashboard:
+                ByProject: プロジェクトによる
+                ByUser: '{0} による'
                 RuleDashboard:
-                  Author: 作成者
+                  Activate: 有効化
+                  Activated: 有効化
+                  ChangesFields: 有効化できません。ルールのフィールドが変わります：
                   Close: 閉じる
                   Created: 作成日時
                   Decision: デシジョン
@@ -18,6 +22,10 @@ Dialogs:
                   EditVersion: このバージョンから新しいバージョンを作成
                   Inputs: 入力
                   Intro: このアプリケーションの DMN ルール（プロジェクトの .dmn ファイル）です。ルールをクリックすると、その判定内容とバージョンが表示されます。
+                  Live: 適用中
+                  Messages:
+                    Activated: '{0} のバージョン {1} を適用しました。プロセスは次回の評価からこのバージョンを使用します。'
+                    NotActivated: '{0} のバージョン {1} は有効化されませんでした。プロセスが使用するフィールドが変わります。'
                   NoRules: このアプリケーションには DMN ファイルを持つプロジェクトがありません。
                   Project: プロジェクト {0}
                   Refresh: 更新
@@ -42,15 +50,19 @@ Dialogs:
                   LeaveWithUnsavedChanges: 変更は保存されていません。エディターを閉じますか？
                   Messages:
                     Invalid: ルール {0} にエラーがあります：
+                    KeptAsDraft: '{0} のバージョン {1} は下書きとして保存されましたが、有効化されていません。プロセスが使用するフィールドが変わります。'
                     MoreFindings: '… ほか {0} 件'
                     NoChange: 変更はありません。{0} のバージョン {1} がこの内容です。新しいバージョンは作成されません。
                     NoModel: このアプリケーションにはルール {0} を持つプロジェクトがありません。
                     NoVersion: ルール {0} にバージョン {1} はありません。
                     SavedDraft: '{0} のバージョン {1} を下書きとして保存しました。プロセスは引き続き適用中のバージョンを使用します。'
+                    SavedLive: '{0} のバージョン {1} を適用しました。プロセスは次回の評価からこのバージョンを使用します。'
                     Valid: ルール {0} は有効です。
                   ReadOnly: 読み取り専用
+                  SaveAndActivate: 保存して有効化
+                  SaveAndActivateHint: 新しいバージョンを保存して有効化します。プロセスは次回の評価からこのバージョンを使用します
                   SaveAsDraft: 下書きとして保存
-                  SaveAsDraftHint: 新しいバージョンを保存します。プロセスは引き続き適用中のバージョンを使用します。
+                  SaveAsDraftHint: 新しいバージョンを有効化せずに保存します。プロセスは引き続き適用中のバージョンを使用します。
                   Title: ルール {0}
                   UnsavedChanges: 未保存の変更
                 Source:

@@ -6,7 +6,7 @@ Keep the business rules of your processes in [DMN](https://www.omg.org/dmn/) dec
 
 - **Business Rule element:** a process element that evaluates a decision with your process data and writes the result back.
 - **Java API:** `RuleEngine.evaluate` evaluates a decision from your own code.
-- **Rule dashboard:** see the DMN rules of your application and what each rule decides, and save new versions of a rule in the DMN editor of Apache KIE, also in the Axon Ivy Portal.
+- **Rule dashboard:** see the DMN rules of your application and what each rule decides, and change a rule at runtime in the DMN editor of Apache KIE, with versions you activate, also in the Axon Ivy Portal.
 - **Clear errors:** every error is a BPMN error whose code starts with `rule:engine`, so one error boundary event catches all of them.
 
 ## Demo
@@ -87,21 +87,24 @@ response.messages();   // warnings of the engine, for example that no rule match
 - The model is a DMN file of the project, as for the Business Rule element. Only the decision you ask for and the decisions it needs are evaluated.
 - An error is a `RuleEngineException`, whose `code()` is `MODEL_NOT_FOUND`, `INVALID_MODEL`, `DECISION_NOT_FOUND` or `EVALUATION_FAILED`.
 
-### See the rules of an application
+### Manage the rules of an application
 
-The project `dmn-rule-engine-dashboard` is a dashboard for the rules of an application.
+The project `dmn-rule-engine-dashboard` is a dashboard for the rules of an application. With it, you change a rule on a running Axon Ivy Engine, without deploying its project again.
 
-1. Deploy the project to the application of the projects whose rules it shows.
+1. Deploy the project to the application of the projects whose rules it manages.
 2. Give the role `DMN_RULE_ADMIN` to the users who may see and change the rules.
 3. Start **Rule dashboard**.
 
-- The dashboard lists every `.dmn` file of the projects of the application, with its project and its decisions. The list can be filtered by name, sorted and refreshed.
+- The dashboard lists every `.dmn` file of the projects of the application, with its project, its decisions and the version that is live. The list can be filtered by name, sorted and refreshed.
 - A click on a rule shows its details: each decision with its inputs and their types, and the type of its result.
 - A file the DMN engine cannot read is marked in the list, with the reason.
 - **View** shows the decision table of a rule in the DMN editor of Apache KIE, read-only. **Close** shows the list again.
-- **Edit** opens a rule in the editor. **Check** lets the DMN engine check the rule, without saving it. **Save as draft** stores a new version, with a description if you give one. The processes keep using the rule as before.
+- **Edit** opens a rule in the editor. **Check** lets the DMN engine check the rule, without saving it. **Save as draft** stores a new version, with a description if you give one. The processes keep using the live version.
 - A rule with errors is not saved, and neither is a rule without a change.
-- The details of a rule list its versions, the newest first: version, status, source (project or Portal), author, creation time and description. The `.dmn` file of the project is the first version. **View** and **Edit** open any version.
+- The details of a rule list its versions, the newest first: version, status, source (project or Portal), author, creation time and description. The `.dmn` file of the project is the first version, and the live one. **View** and **Edit** open any version.
+- **Activate** makes a version live and retires the one that was live. The processes use the live version from their next evaluation. The details show who made a version live, and when. **Save and activate** in the editor does both steps.
+- A version cannot go live if it changes the fields that the processes map, compared with the `.dmn` file of the project: a decision added or removed; an input or the result of a decision added, removed or of another type; a new input of the model that no decision needs. Such a version stays a draft, and the dashboard lists what it changes.
+- Once you activated a version, the live version stays live when its project is deployed again: a changed `.dmn` file is a new version, for you to activate.
 - The versions are files of the application, in the folder `dmn-rule-engine` of its files.
 - The Axon Ivy Portal of this repository shows the dashboard in its **Admin Settings**, in the tab **Rule Management**, to an administrator who has the role `DMN_RULE_ADMIN`.
 
@@ -128,9 +131,11 @@ The project `dmn-rule-engine-dashboard` is a dashboard for the rules of an appli
 - A call to the DMN engine has no time limit yet, and failed calls are not logged.
 - Results are not checked strictly yet: a decimal for a whole-number field is cut off (3.7 becomes 3), and a number for a date field becomes a date.
 - The Axon Ivy types `Date`, `Time` and `DateTime` and `java.util.Date` are not supported yet.
-- The rules change with the project: on an Axon Ivy Engine, deploy the project again to change a rule. In the Designer, the next evaluation uses the saved file.
+- Without the dashboard, the rules change with the project: on an Axon Ivy Engine, deploy the project again to change a rule. In the Designer, the next evaluation uses the saved file.
 - Each evaluation reads and compiles the model again, and the Business Rule element compiles it twice.
 - Only the files directly in the `dmn` folder are found, not those in its subfolders.
 - Only Axon Ivy data classes are supported for the inputs and results, not objects of plain Java classes.
 - A model that imports another DMN file is refused with `rule:engine:dmn:invalid_model`.
-- The dashboard shows a rule once: if two projects of an application have a DMN file of the same name, it shows the one of the first project.
+- The dashboard tells the rules apart by the name of the model: if two projects of an application have a DMN file of the same name, it shows the one of the first project, and both projects decide with the version you activate.
+- The dashboard has no approval step: a user with the role `DMN_RULE_ADMIN` activates a version alone.
+- The dashboard names the changed fields of a version in English.

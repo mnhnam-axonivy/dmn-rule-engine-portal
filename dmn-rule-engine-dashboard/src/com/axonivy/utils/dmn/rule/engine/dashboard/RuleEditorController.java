@@ -71,8 +71,12 @@ public class RuleEditorController implements Serializable {
     }
   }
 
-  /** As a draft. A rule with errors is not stored, and neither is one that a version has already. */
-  public void save() {
+  /**
+   * A rule with errors is not stored, and neither is one that a version has already.
+   *
+   * @param activate whether the version goes live too; one that changes the fields of the rule stays a draft
+   */
+  public void save(boolean activate) {
     start();
     try {
       var messages = RuleEngine.client().validate(dmn);
@@ -85,11 +89,26 @@ public class RuleEditorController implements Serializable {
       var unchanged = store.find(model, dmn);
       version = unchanged
           .orElseGet(() -> store.save(model, dmn, Ivy.session().getSessionUserName(), StringUtils.trimToNull(description)));
-      notices.add(Notice.info(cms(unchanged.isPresent() ? "NoChange" : "SavedDraft", model, version.version())));
       description = null;
       saved = true;
+      if (activate) {
+        activate(store);
+      } else {
+        notices.add(Notice.info(cms(unchanged.isPresent() ? "NoChange" : "SavedDraft", model, version.version())));
+      }
     } catch (RuleEngineException ex) {
       notices.add(Notice.error(ex.getMessage()));
+    }
+  }
+
+  private void activate(VersionStore store) {
+    var changes = new FieldGuard(model).changes(version.version());
+    if (changes.isEmpty()) {
+      version = store.activate(model, version.version(), Ivy.session().getSessionUserName());
+      notices.add(Notice.info(cms("SavedLive", model, version.version())));
+    } else {
+      notices.add(Notice.warn(cms("KeptAsDraft", model, version.version())));
+      changes.forEach(change -> notices.add(Notice.warn(change)));
     }
   }
 
