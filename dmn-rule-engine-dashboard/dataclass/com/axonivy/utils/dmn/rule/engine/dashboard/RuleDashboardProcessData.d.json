@@ -6,6 +6,16 @@
     {
       "name": "model",
       "comment": "The rule to open in the editor: the name of its .dmn file"
+    },
+    {
+      "name": "version",
+      "type": "Integer",
+      "comment": "The version to open; 0 opens the live version"
+    },
+    {
+      "name": "readOnly",
+      "type": "Boolean",
+      "comment": "Whether the editor only shows the rule"
     }
   ]
 }

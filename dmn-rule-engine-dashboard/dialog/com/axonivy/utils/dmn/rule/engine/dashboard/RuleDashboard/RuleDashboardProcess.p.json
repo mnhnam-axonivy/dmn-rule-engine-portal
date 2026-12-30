@@ -16,10 +16,14 @@
         },
         "result" : {
           "params" : [
-            { "name" : "model", "type" : "String", "desc" : "The rule to open in the editor: the name of its .dmn file" }
+            { "name" : "model", "type" : "String", "desc" : "The rule to open in the editor: the name of its .dmn file" },
+            { "name" : "version", "type" : "Integer", "desc" : "The version to open; 0 opens the live version" },
+            { "name" : "readOnly", "type" : "Boolean", "desc" : "Whether the editor only shows the rule" }
           ],
           "map" : {
-            "result.model" : "in.model"
+            "result.model" : "in.model",
+            "result.version" : "in.version",
+            "result.readOnly" : "in.readOnly"
           }
         },
         "guid" : "91789B7C564AC945"
@@ -39,15 +43,19 @@
     }, {
       "id" : "f3",
       "type" : "HtmlDialogMethodStart",
-      "name" : "view(String)",
+      "name" : "open(String,Integer,Boolean)",
       "config" : {
-        "signature" : "view",
+        "signature" : "open",
         "input" : {
           "params" : [
-            { "name" : "model", "type" : "String", "desc" : "The rule to open in the editor" }
+            { "name" : "model", "type" : "String", "desc" : "The rule to open in the editor" },
+            { "name" : "version", "type" : "Integer", "desc" : "The version to open; 0 opens the live version" },
+            { "name" : "readOnly", "type" : "Boolean", "desc" : "Whether the editor only shows the rule" }
           ],
           "map" : {
-            "out.model" : "param.model"
+            "out.model" : "param.model",
+            "out.version" : "param.version",
+            "out.readOnly" : "param.readOnly"
           }
         },
         "guid" : "8FF9023DCF795446"

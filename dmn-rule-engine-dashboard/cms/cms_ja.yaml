@@ -7,26 +7,57 @@ Dialogs:
             engine:
               dashboard:
                 RuleDashboard:
+                  Author: 作成者
                   Close: 閉じる
+                  Created: 作成日時
                   Decision: デシジョン
                   Decisions: デシジョン
+                  Description: 説明
                   Details: 詳細
+                  Edit: 編集
+                  EditVersion: このバージョンから新しいバージョンを作成
                   Inputs: 入力
-                  Intro: このアプリケーションの DMN ルール（プロジェクトの .dmn ファイル）です。ルールをクリックすると、その判定内容が表示されます。
+                  Intro: このアプリケーションの DMN ルール（プロジェクトの .dmn ファイル）です。ルールをクリックすると、その判定内容とバージョンが表示されます。
                   NoRules: このアプリケーションには DMN ファイルを持つプロジェクトがありません。
                   Project: プロジェクト {0}
                   Refresh: 更新
                   Result: 結果
                   Rule: ルール
+                  Source: 作成元
+                  Status: ステータス
                   Title: ルールダッシュボード
                   Unreadable: DMN エンジンはこのファイルを読み取れません
+                  Version: バージョン
+                  Versions: バージョン
                   View: 表示
+                  ViewVersion: このバージョンを表示
                 RuleEditor:
+                  Check: チェック
+                  CheckHint: ルールを保存せずに DMN エンジンでチェックします
                   Close: 閉じる
+                  DescriptionPlaceholder: 変更内容（任意）
                   EditorCannotOpen: DMN エディターでこのルールを開けません。
                   EditorLoading: DMN エディターを起動しています…
                   EditorNotLoaded: DMN エディターを読み込めませんでした。
+                  LeaveWithUnsavedChanges: 変更は保存されていません。エディターを閉じますか？
                   Messages:
+                    Invalid: ルール {0} にエラーがあります：
+                    MoreFindings: '… ほか {0} 件'
+                    NoChange: 変更はありません。{0} のバージョン {1} がこの内容です。新しいバージョンは作成されません。
                     NoModel: このアプリケーションにはルール {0} を持つプロジェクトがありません。
+                    NoVersion: ルール {0} にバージョン {1} はありません。
+                    SavedDraft: '{0} のバージョン {1} を下書きとして保存しました。プロセスは引き続き適用中のバージョンを使用します。'
+                    Valid: ルール {0} は有効です。
                   ReadOnly: 読み取り専用
+                  SaveAsDraft: 下書きとして保存
+                  SaveAsDraftHint: 新しいバージョンを保存します。プロセスは引き続き適用中のバージョンを使用します。
                   Title: ルール {0}
+                  UnsavedChanges: 未保存の変更
+                Source:
+                  PORTAL: Portal
+                  PROJECT: プロジェクト
+                Status:
+                  DRAFT: 下書き
+                  LIVE: 適用中
+                  RETIRED: 旧バージョン
+                VersionLabel: バージョン {0}

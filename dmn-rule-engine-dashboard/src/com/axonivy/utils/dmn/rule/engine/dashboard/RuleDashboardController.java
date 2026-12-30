@@ -12,6 +12,8 @@ import com.axonivy.utils.dmn.rule.engine.core.exception.RuleEngineException.Erro
 import com.axonivy.utils.dmn.rule.engine.dashboard.Rule.Decision;
 import com.axonivy.utils.dmn.rule.engine.dashboard.Rule.Field;
 import com.axonivy.utils.dmn.rule.engine.project.DmnFile;
+import com.axonivy.utils.dmn.rule.engine.version.RuleVersion;
+import com.axonivy.utils.dmn.rule.engine.version.VersionStore;
 
 public class RuleDashboardController implements Serializable {
 
@@ -20,6 +22,7 @@ public class RuleDashboardController implements Serializable {
   private List<Rule> rules = List.of();
   private List<Rule> filteredRules;
   private Rule selected;
+  private List<RuleVersion> versions = List.of();
   private String problem;
 
   public RuleDashboardController() {
@@ -29,7 +32,8 @@ public class RuleDashboardController implements Serializable {
   public void load() {
     try {
       var client = RuleEngine.client();
-      rules = ApplicationDmnFiles.list().stream().map(file -> rule(client, file)).toList();
+      var store = VersionStore.current();
+      rules = ApplicationDmnFiles.list().stream().map(file -> rule(client, store, file)).toList();
       problem = null;
     } catch (RuleEngineException ex) {
       rules = List.of();
@@ -37,14 +41,21 @@ public class RuleDashboardController implements Serializable {
     }
   }
 
-  private static Rule rule(RuleEngineClient client, DmnFile file) {
+  /** Of the selected rule. */
+  public void loadVersions() {
+    versions = VersionStore.current().versions(selected.name());
+  }
+
+  private static Rule rule(RuleEngineClient client, VersionStore store, DmnFile file) {
+    store.syncProjectFile(file.model(), file.content());
+    var versions = store.versions(file.model()).size();
     try {
-      return new Rule(file.model(), file.project(), decisions(client.describe(file.content())), null);
+      return new Rule(file.model(), file.project(), decisions(client.describe(file.content())), null, versions);
     } catch (RuleEngineException ex) {
       if (ex.code() != ErrorCode.INVALID_MODEL) {
         throw ex;
       }
-      return new Rule(file.model(), file.project(), List.of(), ex.getMessage());
+      return new Rule(file.model(), file.project(), List.of(), ex.getMessage(), versions);
     }
   }
 
@@ -79,6 +90,11 @@ public class RuleDashboardController implements Serializable {
 
   public void setSelected(Rule selected) {
     this.selected = selected;
+  }
+
+  /** The newest first. */
+  public List<RuleVersion> getVersions() {
+    return versions;
   }
 
   /** @return why the rules cannot be listed, else null */

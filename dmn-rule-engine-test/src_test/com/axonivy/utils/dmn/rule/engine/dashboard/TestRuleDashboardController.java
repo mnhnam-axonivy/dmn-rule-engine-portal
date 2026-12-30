@@ -3,18 +3,25 @@ package com.axonivy.utils.dmn.rule.engine.dashboard;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import com.axonivy.utils.dmn.rule.engine.DmnModels;
 import com.axonivy.utils.dmn.rule.engine.RuleEngine;
 import com.axonivy.utils.dmn.rule.engine.core.DmnEngine;
 import com.axonivy.utils.dmn.rule.engine.core.DmnModelInfo;
 import com.axonivy.utils.dmn.rule.engine.core.DmnResult;
 import com.axonivy.utils.dmn.rule.engine.core.entity.DmnMessage;
 import com.axonivy.utils.dmn.rule.engine.dashboard.Rule.Field;
+import com.axonivy.utils.dmn.rule.engine.version.RuleVersion;
+import com.axonivy.utils.dmn.rule.engine.version.StoredVersions;
+import com.axonivy.utils.dmn.rule.engine.version.VersionSource;
+import com.axonivy.utils.dmn.rule.engine.version.VersionStatus;
+import com.axonivy.utils.dmn.rule.engine.version.VersionStore;
 
 import ch.ivyteam.ivy.environment.IvyTest;
 
@@ -22,8 +29,9 @@ import ch.ivyteam.ivy.environment.IvyTest;
 class TestRuleDashboardController {
 
   @AfterEach
-  void useTheRealEngine() {
+  void useTheRealEngine_andForgetTheVersions() throws IOException {
     RuleEngine.engine(null);
+    StoredVersions.delete();
   }
 
   @Test
@@ -47,6 +55,23 @@ class TestRuleDashboardController {
     assertThat(decisions.get(0).type()).isEqualTo("number");
     assertThat(decisions.get(0).inputs()).containsExactlyInAnyOrder(
         new Field("purchaseAmount", "number"), new Field("type", "string"), new Field("country", "string"));
+  }
+
+  @Test
+  void rule_hasItsVersions_theFileOfTheProjectIsTheFirst() {
+    var dashboard = new RuleDashboardController();
+    VersionStore.current().save("discount", DmnModels.TWO_DECISIONS, "ann", "two decisions");
+
+    dashboard.load();
+    dashboard.setSelected(rule(dashboard, "discount"));
+    dashboard.loadVersions();
+
+    assertThat(dashboard.getSelected().versions()).isEqualTo(2);
+    assertThat(dashboard.getVersions())
+        .extracting(RuleVersion::version, RuleVersion::status, RuleVersion::source, RuleVersion::author,
+            RuleVersion::description)
+        .containsExactly(tuple(2, VersionStatus.DRAFT, VersionSource.PORTAL, "ann", "two decisions"),
+            tuple(1, VersionStatus.LIVE, VersionSource.PROJECT, null, null));
   }
 
   @Test
@@ -84,7 +109,11 @@ class TestRuleDashboardController {
   }
 
   private static Rule rule(String name) {
-    return new RuleDashboardController().getRules().stream()
+    return rule(new RuleDashboardController(), name);
+  }
+
+  private static Rule rule(RuleDashboardController dashboard, String name) {
+    return dashboard.getRules().stream()
         .filter(rule -> rule.name().equals(name))
         .findFirst()
         .orElseThrow();

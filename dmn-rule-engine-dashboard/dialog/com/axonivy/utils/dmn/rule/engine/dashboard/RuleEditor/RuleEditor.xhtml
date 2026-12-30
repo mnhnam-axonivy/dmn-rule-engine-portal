@@ -11,24 +11,49 @@
       <h:outputScript library="js" name="rule-editor.js" />
 
       <h:form id="form" styleClass="rule-editor" pt:data-model="#{data.editor.model}"
+        pt:data-read-only="#{data.editor.readOnly}"
+        pt:data-text-leave="#{ivy.cms.co(cms.concat('LeaveWithUnsavedChanges'))}"
         pt:data-text-not-loaded="#{ivy.cms.co(cms.concat('EditorNotLoaded'))}"
         pt:data-text-cannot-open="#{ivy.cms.co(cms.concat('EditorCannotOpen'))}">
         <div class="flex flex-wrap align-items-center gap-3 pb-3">
           <span class="text-xl font-semibold">#{data.editor.model}</span>
-          <span class="text-color-secondary">#{ivy.cms.co(cms.concat('ReadOnly'))}</span>
+          <h:outputText id="state" styleClass="text-color-secondary" value="#{ruleDisplayBean.state(data.editor)}" />
+          <h:outputText styleClass="text-color-secondary" value="#{ivy.cms.co(cms.concat('ReadOnly'))}"
+            rendered="#{data.editor.readOnly}" />
+          <span class="rule-editor-dirty font-semibold text-orange-600" hidden="hidden">#{ivy.cms.co(cms.concat('UnsavedChanges'))}</span>
           <span class="rule-editor-loading text-color-secondary">#{ivy.cms.co(cms.concat('EditorLoading'))}</span>
           <span class="flex-grow-1" />
-          <p:commandButton id="close" icon="pi pi-times" styleClass="ui-button-flat"
-            value="#{ivy.cms.co(cms.concat('Close'))}" actionListener="#{logic.close}" process="@this" />
+          <p:inputText id="description" value="#{data.editor.description}" styleClass="w-20rem max-w-full"
+            placeholder="#{ivy.cms.co(cms.concat('DescriptionPlaceholder'))}"
+            pt:aria-label="#{ivy.cms.co(cms.concat('DescriptionPlaceholder'))}" rendered="#{not data.editor.readOnly}" />
+          <p:commandButton id="check" type="button" icon="pi pi-check" styleClass="ui-button-outlined rule-editor-action"
+            value="#{ivy.cms.co(cms.concat('Check'))}" title="#{ivy.cms.co(cms.concat('CheckHint'))}"
+            onclick="RuleEditor.check()" rendered="#{not data.editor.readOnly}" />
+          <p:commandButton id="save-draft" type="button" icon="pi pi-file-edit" styleClass="rule-editor-action"
+            value="#{ivy.cms.co(cms.concat('SaveAsDraft'))}" title="#{ivy.cms.co(cms.concat('SaveAsDraftHint'))}"
+            onclick="RuleEditor.save()" rendered="#{not data.editor.readOnly}" />
+          <p:commandButton id="close" type="button" icon="pi pi-times" styleClass="ui-button-flat"
+            value="#{ivy.cms.co(cms.concat('Close'))}" onclick="RuleEditor.close()" />
         </div>
 
-        <p:staticMessage id="problem" severity="error" summary="#{data.editor.problem}" styleClass="w-full"
-          rendered="#{not empty data.editor.problem}" />
+        <!-- data-saved: read by rule-editor.js after the update -->
+        <h:panelGroup id="notices" layout="block" pt:data-saved="#{data.editor.saved}">
+          <ui:repeat value="#{data.editor.notices}" var="notice">
+            <p:staticMessage severity="#{notice.severity}" summary="#{notice.text}" styleClass="w-full mt-0 mb-2" />
+          </ui:repeat>
+        </h:panelGroup>
 
-        <!-- read by rule-editor.js -->
-        <h:inputTextarea id="dmn" value="#{data.editor.dmn}" readonly="true" styleClass="rule-editor-dmn hidden" />
+        <!-- filled on start, and by rule-editor.js before a check or a save -->
+        <h:inputTextarea id="dmn" value="#{data.editor.dmn}" readonly="#{data.editor.readOnly}"
+          styleClass="rule-editor-dmn hidden" />
+        <p:remoteCommand name="ruleEditorCheck" actionListener="#{data.editor.check}" process="@this dmn"
+          update="notices" oncomplete="RuleEditor.done()" rendered="#{not data.editor.readOnly}" />
+        <p:remoteCommand name="ruleEditorSave" actionListener="#{data.editor.save}" process="@this dmn description"
+          update="notices state description" oncomplete="RuleEditor.done()" rendered="#{not data.editor.readOnly}" />
+        <p:remoteCommand name="ruleEditorClose" actionListener="#{logic.close}" process="@this" />
       </h:form>
 
+      <!-- the frame of the DMN editor: keep it out of ajax updates -->
       <h:panelGroup layout="block" styleClass="rule-editor-container overflow-hidden border-1 surface-border border-round bg-white"
         rendered="#{not empty data.editor.dmn}" />
     </ui:define>

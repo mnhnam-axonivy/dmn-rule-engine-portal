@@ -3,8 +3,12 @@ package com.axonivy.utils.dmn.rule.engine.dashboard;
 import java.io.Serializable;
 import java.util.List;
 
-/** @param problem why the DMN engine cannot read the file, else null */
-public record Rule(String name, String project, List<Decision> decisions, String problem) implements Serializable {
+/**
+ * @param problem why the DMN engine cannot read the file, else null
+ * @param versions how many versions the rule has
+ */
+public record Rule(String name, String project, List<Decision> decisions, String problem, int versions)
+    implements Serializable {
 
   public record Decision(String name, List<Field> inputs, String type) implements Serializable {}
 

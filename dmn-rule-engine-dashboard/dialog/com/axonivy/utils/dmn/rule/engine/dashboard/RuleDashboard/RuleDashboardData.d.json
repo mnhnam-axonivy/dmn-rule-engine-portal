@@ -9,6 +9,14 @@
     },
     {
       "name": "model"
+    },
+    {
+      "name": "version",
+      "type": "Integer"
+    },
+    {
+      "name": "readOnly",
+      "type": "Boolean"
     }
   ]
 }
