@@ -60,12 +60,20 @@ public class RuleDashboardPage {
     return $$("[id$=':decisions_data'] tr");
   }
 
+  public ElementsCollection notices() {
+    return details().$$(".ui-staticmessage");
+  }
+
   public ElementsCollection versions() {
     return $$("[id$=':versions_data'] tr");
   }
 
   public SelenideElement version(int version) {
     return $$("[id$=':versions_data'] td:first-child").findBy(exactText(String.valueOf(version))).closest("tr");
+  }
+
+  public SelenideElement activateButton(int version) {
+    return version(version).$("[id$=':activate']");
   }
 
   public RuleEditorPage viewVersion(int version) {
