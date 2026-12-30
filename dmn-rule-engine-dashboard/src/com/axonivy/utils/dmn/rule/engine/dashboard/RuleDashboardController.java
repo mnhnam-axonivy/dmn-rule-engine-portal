@@ -39,7 +39,8 @@ public class RuleDashboardController implements Serializable {
     try {
       var client = RuleEngine.client();
       var store = VersionStore.current();
-      rules = ApplicationDmnFiles.list().stream().map(file -> rule(client, store, file)).toList();
+      // not immutable: PrimeFaces sorts the list of its table in place
+      rules = new ArrayList<>(ApplicationDmnFiles.list().stream().map(file -> rule(client, store, file)).toList());
       problem = null;
     } catch (RuleEngineException ex) {
       rules = List.of();
