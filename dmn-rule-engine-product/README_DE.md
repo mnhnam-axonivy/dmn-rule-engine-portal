@@ -6,7 +6,7 @@ Halten Sie die Geschäftsregeln Ihrer Prozesse in [DMN](https://www.omg.org/dmn/
 
 - **Business Rule element:** ein Prozesselement, das eine Entscheidung mit Ihren Prozessdaten auswertet und das Ergebnis zurückschreibt.
 - **Java-API:** `RuleEngine.evaluate` wertet eine Entscheidung aus Ihrem eigenen Code aus.
-- **Regel-Dashboard:** Sehen Sie die DMN-Regeln Ihrer Applikation und was jede Regel entscheidet, auch im Axon Ivy Portal.
+- **Regel-Dashboard:** Sehen Sie die DMN-Regeln Ihrer Applikation, was jede Regel entscheidet und ihre Entscheidungstabelle, auch im Axon Ivy Portal.
 - **Klare Fehler:** Jeder Fehler ist ein BPMN-Fehler, dessen Code mit `rule:engine` beginnt. Ein Error Boundary Event fängt also alle ab.
 
 ## Demo
@@ -98,6 +98,7 @@ Das Projekt `dmn-rule-engine-dashboard` ist ein Dashboard für die Regeln einer 
 - Das Dashboard listet jede `.dmn`-Datei der Projekte der Applikation auf, mit ihrem Projekt und ihren Entscheidungen. Die Liste lässt sich nach Namen filtern, sortieren und aktualisieren.
 - Ein Klick auf eine Regel zeigt ihre Details: jede Entscheidung mit ihren Eingaben und deren Typen sowie dem Typ ihres Ergebnisses.
 - Eine Datei, die die DMN-Engine nicht lesen kann, ist in der Liste markiert, mit dem Grund.
+- **View** zeigt die Entscheidungstabelle einer Regel im DMN-Editor von Apache KIE, schreibgeschützt. **Close** zeigt wieder die Liste.
 - Das Axon Ivy Portal dieses Repositorys zeigt das Dashboard in seinen **Admin Settings**, im Tab **Rule Management**, einem Administrator mit der Rolle `DMN_RULE_ADMIN`.
 
 ### Unterstützte Typen

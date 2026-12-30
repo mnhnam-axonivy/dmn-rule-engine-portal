@@ -20,3 +20,13 @@ Dialogs:
                   Rule: Regla
                   Title: Panel de reglas
                   Unreadable: El motor DMN no puede leer este archivo
+                  View: Ver
+                RuleEditor:
+                  Close: Cerrar
+                  EditorCannotOpen: El editor DMN no puede abrir esta regla.
+                  EditorLoading: El editor DMN se está iniciando…
+                  EditorNotLoaded: No se pudo cargar el editor DMN.
+                  Messages:
+                    NoModel: Ningún proyecto de esta aplicación tiene una regla {0}.
+                  ReadOnly: Solo lectura
+                  Title: Regla {0}

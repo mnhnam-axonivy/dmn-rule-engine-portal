@@ -1,6 +1,7 @@
 package com.axonivy.utils.dmn.rule.engine.dashboard;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.TreeMap;
 
 import com.axonivy.utils.dmn.rule.engine.project.DmnFile;
@@ -21,5 +22,9 @@ final class ApplicationDmnFiles {
       }
     });
     return List.copyOf(files.values());
+  }
+
+  static Optional<DmnFile> find(String model) {
+    return list().stream().filter(file -> file.model().equals(model)).findFirst();
   }
 }

@@ -6,6 +6,9 @@
     {
       "name": "dashboard",
       "type": "com.axonivy.utils.dmn.rule.engine.dashboard.RuleDashboardController"
+    },
+    {
+      "name": "model"
     }
   ]
 }

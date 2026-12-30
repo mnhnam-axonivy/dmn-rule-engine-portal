@@ -20,3 +20,13 @@ Dialogs:
                   Rule: Rule
                   Title: Rule dashboard
                   Unreadable: The DMN engine cannot read this file
+                  View: View
+                RuleEditor:
+                  Close: Close
+                  EditorCannotOpen: The DMN editor cannot open this rule.
+                  EditorLoading: The DMN editor is starting…
+                  EditorNotLoaded: The DMN editor could not be loaded.
+                  Messages:
+                    NoModel: No project of this application has a rule {0}.
+                  ReadOnly: Read-only
+                  Title: Rule {0}

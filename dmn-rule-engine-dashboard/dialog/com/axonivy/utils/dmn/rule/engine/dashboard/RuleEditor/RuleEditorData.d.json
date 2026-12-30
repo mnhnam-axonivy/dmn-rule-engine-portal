@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName": "RuleEditorData",
+  "namespace": "com.axonivy.utils.dmn.rule.engine.dashboard.RuleEditor",
+  "fields": [
+    {
+      "name": "editor",
+      "type": "com.axonivy.utils.dmn.rule.engine.dashboard.RuleEditorController"
+    }
+  ]
+}

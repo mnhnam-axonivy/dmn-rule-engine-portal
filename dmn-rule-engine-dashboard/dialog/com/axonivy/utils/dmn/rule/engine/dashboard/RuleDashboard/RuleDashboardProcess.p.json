@@ -14,6 +14,14 @@
         "input" : {
           "code" : "out.dashboard = new com.axonivy.utils.dmn.rule.engine.dashboard.RuleDashboardController();"
         },
+        "result" : {
+          "params" : [
+            { "name" : "model", "type" : "String", "desc" : "The rule to open in the editor: the name of its .dmn file" }
+          ],
+          "map" : {
+            "result.model" : "in.model"
+          }
+        },
         "guid" : "91789B7C564AC945"
       },
       "visual" : {
@@ -27,6 +35,34 @@
       "type" : "HtmlDialogEnd",
       "visual" : {
         "at" : { "x" : 224, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogMethodStart",
+      "name" : "view(String)",
+      "config" : {
+        "signature" : "view",
+        "input" : {
+          "params" : [
+            { "name" : "model", "type" : "String", "desc" : "The rule to open in the editor" }
+          ],
+          "map" : {
+            "out.model" : "param.model"
+          }
+        },
+        "guid" : "8FF9023DCF795446"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f5", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 224, "y" : 160 }
       }
     } ]
 }
