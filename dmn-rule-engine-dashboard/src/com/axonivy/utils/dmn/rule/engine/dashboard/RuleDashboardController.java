@@ -1,6 +1,7 @@
 package com.axonivy.utils.dmn.rule.engine.dashboard;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -29,7 +30,8 @@ public class RuleDashboardController implements Serializable {
   public void load() {
     try {
       var client = RuleEngine.client();
-      rules = ApplicationDmnFiles.list().stream().map(file -> rule(client, file)).toList();
+      // not immutable: PrimeFaces sorts the list of its table in place
+      rules = new ArrayList<>(ApplicationDmnFiles.list().stream().map(file -> rule(client, file)).toList());
       problem = null;
     } catch (RuleEngineException ex) {
       rules = List.of();
