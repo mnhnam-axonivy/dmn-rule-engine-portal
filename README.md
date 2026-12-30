@@ -12,9 +12,11 @@ Read our [documentation](dmn-rule-engine-product/README.md).
 | Module | Content |
 | --- | --- |
 | [dmn-rule-engine](dmn-rule-engine) | The connector: the Business Rule element, the Java API `RuleEngine`, the mapping between process data and DMN, and the DMN engine of Apache KIE 10.2.0 |
+| [dmn-rule-engine-dashboard](dmn-rule-engine-dashboard) | The rule dashboard: the DMN rules of an application, and what each rule decides |
 | [dmn-rule-engine-demo](dmn-rule-engine-demo) | The demos: invoice discounts decided by a DMN table, and the review of an invoice the rules cannot decide |
 | [dmn-rule-engine-test](dmn-rule-engine-test) | The tests of the connector and of the demos |
 | [dmn-rule-engine-product](dmn-rule-engine-product) | The Market product: its README and `product.json` |
+| [portal](portal), [portal-components](portal-components) | Axon Ivy Portal 14.0.3. Its Admin Settings show the rule dashboard in the tab **Rule Management**, if the project `dmn-rule-engine-dashboard` is deployed and the user has the role `DMN_RULE_ADMIN` |
 
 ## Build and test
 

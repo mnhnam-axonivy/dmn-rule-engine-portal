@@ -10,6 +10,7 @@
     <module>portal-components</module>
     <module>portal</module>
     <module>dmn-rule-engine</module>
+    <module>dmn-rule-engine-dashboard</module>
     <module>dmn-rule-engine-demo</module>
     <module>dmn-rule-engine-test</module>
     <module>dmn-rule-engine-product</module>

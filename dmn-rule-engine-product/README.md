@@ -6,6 +6,7 @@ Keep the business rules of your processes in [DMN](https://www.omg.org/dmn/) dec
 
 - **Business Rule element:** a process element that evaluates a decision with your process data and writes the result back.
 - **Java API:** `RuleEngine.evaluate` evaluates a decision from your own code.
+- **Rule dashboard:** see the DMN rules of your application and what each rule decides, also in the Axon Ivy Portal.
 - **Clear errors:** every error is a BPMN error whose code starts with `rule:engine`, so one error boundary event catches all of them.
 
 ## Demo
@@ -38,7 +39,7 @@ The error boundary event catches only `rule:engine:dmn:evaluation_failed`. Other
 
 ### Install
 
-Install the product from the Market. It adds the connector `dmn-rule-engine` to your project as a dependency, and can import the demo project `dmn-rule-engine-demo`. The connector has no variables.
+Install the product from the Market. It adds the connector `dmn-rule-engine` to your project as a dependency, and can import the demo project `dmn-rule-engine-demo` and the dashboard `dmn-rule-engine-dashboard`. The connector has no variables.
 
 ### Add a DMN file
 
@@ -86,6 +87,19 @@ response.messages();   // warnings of the engine, for example that no rule match
 - The model is a DMN file of the project, as for the Business Rule element. Only the decision you ask for and the decisions it needs are evaluated.
 - An error is a `RuleEngineException`, whose `code()` is `MODEL_NOT_FOUND`, `INVALID_MODEL`, `DECISION_NOT_FOUND` or `EVALUATION_FAILED`.
 
+### See the rules of an application
+
+The project `dmn-rule-engine-dashboard` is a dashboard for the rules of an application.
+
+1. Deploy the project to the application of the projects whose rules it shows.
+2. Give the role `DMN_RULE_ADMIN` to the users who may see the rules.
+3. Start **Rule dashboard**.
+
+- The dashboard lists every `.dmn` file of the projects of the application, with its project and its decisions. The list can be filtered by name, sorted and refreshed.
+- A click on a rule shows its details: each decision with its inputs and their types, and the type of its result.
+- A file the DMN engine cannot read is marked in the list, with the reason.
+- The Axon Ivy Portal of this repository shows the dashboard in its **Admin Settings**, in the tab **Rule Management**, to an administrator who has the role `DMN_RULE_ADMIN`.
+
 ### Supported types
 
 | DMN | Process data |
@@ -114,3 +128,4 @@ response.messages();   // warnings of the engine, for example that no rule match
 - Only the files directly in the `dmn` folder are found, not those in its subfolders.
 - Only Axon Ivy data classes are supported for the inputs and results, not objects of plain Java classes.
 - A model that imports another DMN file is refused with `rule:engine:dmn:invalid_model`.
+- The dashboard shows a rule once: if two projects of an application have a DMN file of the same name, it shows the one of the first project.

@@ -1,0 +1,92 @@
+package com.axonivy.utils.dmn.rule.engine.dashboard;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
+
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+
+import com.axonivy.utils.dmn.rule.engine.RuleEngine;
+import com.axonivy.utils.dmn.rule.engine.core.DmnEngine;
+import com.axonivy.utils.dmn.rule.engine.core.DmnModelInfo;
+import com.axonivy.utils.dmn.rule.engine.core.DmnResult;
+import com.axonivy.utils.dmn.rule.engine.core.entity.DmnMessage;
+import com.axonivy.utils.dmn.rule.engine.dashboard.Rule.Field;
+
+import ch.ivyteam.ivy.environment.IvyTest;
+
+@IvyTest
+class TestRuleDashboardController {
+
+  @AfterEach
+  void useTheRealEngine() {
+    RuleEngine.engine(null);
+  }
+
+  @Test
+  void rules_areTheDmnFilesOfTheProjectsOfTheApplication() {
+    var rules = new RuleDashboardController().getRules();
+
+    assertThat(rules).extracting(Rule::name, Rule::project).containsExactly(
+        tuple("discount", "dmn-rule-engine-test"),
+        tuple("insurance", "dmn-rule-engine-test"),
+        tuple("invoice-discount", "dmn-rule-engine-demo"),
+        tuple("invoice-discount-unique", "dmn-rule-engine-demo"),
+        tuple("unreadable", "dmn-rule-engine-test"));
+  }
+
+  @Test
+  void rule_hasItsDecisions_withTheirInputsAndTheTypeOfTheResult() {
+    var decisions = rule("discount").decisions();
+
+    assertThat(decisions).hasSize(1);
+    assertThat(decisions.get(0).name()).isEqualTo("discount");
+    assertThat(decisions.get(0).type()).isEqualTo("number");
+    assertThat(decisions.get(0).inputs()).containsExactlyInAnyOrder(
+        new Field("purchaseAmount", "number"), new Field("type", "string"), new Field("country", "string"));
+  }
+
+  @Test
+  void fileTheDmnEngineCannotRead_isMarkedWithTheReason() {
+    var unreadable = rule("unreadable");
+
+    assertThat(unreadable.decisions()).isEmpty();
+    assertThat(unreadable.problem()).contains("_input_missing");
+  }
+
+  @Test
+  void reasonReplacesTheRules_ifTheRuleEngineCannotAnswer() {
+    RuleEngine.engine(new DmnEngine() {
+
+      @Override
+      public List<DmnMessage> validate(String dmn) {
+        return List.of();
+      }
+
+      @Override
+      public DmnModelInfo describe(String dmn) {
+        throw new IllegalStateException("no engine today");
+      }
+
+      @Override
+      public DmnResult evaluate(String dmn, String decision, Map<String, Object> input) {
+        return null;
+      }
+    });
+
+    var dashboard = new RuleDashboardController();
+
+    assertThat(dashboard.getRules()).isEmpty();
+    assertThat(dashboard.getProblem()).isEqualTo("The DMN engine failed: no engine today");
+  }
+
+  private static Rule rule(String name) {
+    return new RuleDashboardController().getRules().stream()
+        .filter(rule -> rule.name().equals(name))
+        .findFirst()
+        .orElseThrow();
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "994C4211DA6DFFE7",
+  "config" : {
+    "data" : "com.axonivy.utils.dmn.rule.engine.dashboard.RuleDashboardProcessData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "dashboard.ivp",
+      "config" : {
+        "signature" : "dashboard",
+        "request" : {
+          "name" : "Rule dashboard",
+          "description" : "The DMN rules of the application, and what each rule decides."
+        },
+        "permission" : {
+          "anonymous" : false,
+          "roles" : [
+            "DMN_RULE_ADMIN"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f1", "to" : "f2" }
+      ]
+    }, {
+      "id" : "f2",
+      "type" : "DialogCall",
+      "name" : "Rule dashboard",
+      "config" : {
+        "dialog" : "com.axonivy.utils.dmn.rule.engine.dashboard.RuleDashboard:start()"
+      },
+      "visual" : {
+        "at" : { "x" : 256, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f3", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 416, "y" : 64 }
+      }
+    } ]
+}

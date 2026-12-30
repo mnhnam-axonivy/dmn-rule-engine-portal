@@ -1,0 +1,22 @@
+Dialogs:
+  com:
+    axonivy:
+      utils:
+        dmn:
+          rule:
+            engine:
+              dashboard:
+                RuleDashboard:
+                  Close: Cerrar
+                  Decision: Decisión
+                  Decisions: Decisiones
+                  Details: Detalles
+                  Inputs: Entradas
+                  Intro: 'Las reglas DMN de esta aplicación: los archivos .dmn de sus proyectos. Haga clic en una regla para ver qué decide.'
+                  NoRules: Ningún proyecto de esta aplicación tiene un archivo DMN.
+                  Project: Proyecto {0}
+                  Refresh: Actualizar
+                  Result: Resultado
+                  Rule: Regla
+                  Title: Panel de reglas
+                  Unreadable: El motor DMN no puede leer este archivo

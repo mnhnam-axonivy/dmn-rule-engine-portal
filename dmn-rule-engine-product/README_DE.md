@@ -6,6 +6,7 @@ Halten Sie die Geschäftsregeln Ihrer Prozesse in [DMN](https://www.omg.org/dmn/
 
 - **Business Rule element:** ein Prozesselement, das eine Entscheidung mit Ihren Prozessdaten auswertet und das Ergebnis zurückschreibt.
 - **Java-API:** `RuleEngine.evaluate` wertet eine Entscheidung aus Ihrem eigenen Code aus.
+- **Regel-Dashboard:** Sehen Sie die DMN-Regeln Ihrer Applikation und was jede Regel entscheidet, auch im Axon Ivy Portal.
 - **Klare Fehler:** Jeder Fehler ist ein BPMN-Fehler, dessen Code mit `rule:engine` beginnt. Ein Error Boundary Event fängt also alle ab.
 
 ## Demo
@@ -38,7 +39,7 @@ Das Error Boundary Event fängt nur `rule:engine:dmn:evaluation_failed` ab. Ande
 
 ### Installieren
 
-Installieren Sie das Produkt aus dem Market. Es fügt Ihrem Projekt den Konnektor `dmn-rule-engine` als Abhängigkeit hinzu und kann das Demo-Projekt `dmn-rule-engine-demo` importieren. Der Konnektor hat keine Variablen.
+Installieren Sie das Produkt aus dem Market. Es fügt Ihrem Projekt den Konnektor `dmn-rule-engine` als Abhängigkeit hinzu und kann das Demo-Projekt `dmn-rule-engine-demo` und das Dashboard `dmn-rule-engine-dashboard` importieren. Der Konnektor hat keine Variablen.
 
 ### DMN-Datei hinzufügen
 
@@ -86,6 +87,19 @@ response.messages();   // Warnungen der Engine, zum Beispiel dass keine Regel zu
 - Das Modell ist eine DMN-Datei des Projekts, wie beim Business Rule element. Ausgewertet werden nur die angefragte Entscheidung und die Entscheidungen, die sie braucht.
 - Ein Fehler ist eine `RuleEngineException`, deren `code()` `MODEL_NOT_FOUND`, `INVALID_MODEL`, `DECISION_NOT_FOUND` oder `EVALUATION_FAILED` ist.
 
+### Die Regeln einer Applikation sehen
+
+Das Projekt `dmn-rule-engine-dashboard` ist ein Dashboard für die Regeln einer Applikation.
+
+1. Deployen Sie das Projekt in die Applikation der Projekte, deren Regeln es zeigt.
+2. Geben Sie den Benutzern, die die Regeln sehen dürfen, die Rolle `DMN_RULE_ADMIN`.
+3. Starten Sie **Rule dashboard**.
+
+- Das Dashboard listet jede `.dmn`-Datei der Projekte der Applikation auf, mit ihrem Projekt und ihren Entscheidungen. Die Liste lässt sich nach Namen filtern, sortieren und aktualisieren.
+- Ein Klick auf eine Regel zeigt ihre Details: jede Entscheidung mit ihren Eingaben und deren Typen sowie dem Typ ihres Ergebnisses.
+- Eine Datei, die die DMN-Engine nicht lesen kann, ist in der Liste markiert, mit dem Grund.
+- Das Axon Ivy Portal dieses Repositorys zeigt das Dashboard in seinen **Admin Settings**, im Tab **Rule Management**, einem Administrator mit der Rolle `DMN_RULE_ADMIN`.
+
 ### Unterstützte Typen
 
 | DMN | Prozessdaten |
@@ -114,3 +128,4 @@ response.messages();   // Warnungen der Engine, zum Beispiel dass keine Regel zu
 - Nur die Dateien direkt im Ordner `dmn` werden gefunden, nicht die in seinen Unterordnern.
 - Für die Eingaben und Ergebnisse werden nur Axon Ivy Datenklassen unterstützt, keine Objekte einfacher Java-Klassen.
 - Ein Modell, das eine andere DMN-Datei importiert, wird mit `rule:engine:dmn:invalid_model` abgelehnt.
+- Das Dashboard zeigt eine Regel einmal: Haben zwei Projekte einer Applikation eine DMN-Datei desselben Namens, zeigt es die des ersten Projekts.

@@ -339,6 +339,7 @@ ch.ivy.addon.portalkit.ui.jsf:
     resetSettingConfirmation: 'Seguro que quiere reestablecer el valor inicial? '
     restoreAllToDefault: Restaurar todos los valores predeterminados
     restoreDefault: Restablecer valores por defecto
+    ruleManagement: Gestión de reglas
     settingApplicationName: Definir el nombre de la aplicación
     settingMultipleLanguages: Establecer varios idiomas
     usernameHint: Nombre de usuario de un administrador de sistema.
