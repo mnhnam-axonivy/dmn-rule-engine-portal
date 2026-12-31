@@ -42,4 +42,13 @@
     </pluginManagement>
   </build>
 
+  <profiles>
+    <profile>
+      <id>webtest.test</id>
+      <modules>
+        <module>dmn-rule-engine-webtest</module>
+      </modules>
+    </profile>
+  </profiles>
+
 </project>
