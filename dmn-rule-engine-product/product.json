@@ -11,6 +11,12 @@
             "artifactId": "dmn-rule-engine-demo",
             "version": "${version}",
             "type": "iar"
+          },
+          {
+            "groupId": "com.axonivy.utils.dmn.rule.engine",
+            "artifactId": "dmn-rule-engine-dashboard",
+            "version": "${version}",
+            "type": "iar"
           }
         ],
         "repositories": [

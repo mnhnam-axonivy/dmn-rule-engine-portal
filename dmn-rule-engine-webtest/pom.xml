@@ -12,12 +12,31 @@
   <artifactId>dmn-rule-engine-webtest</artifactId>
   <version>14.0.0-SNAPSHOT</version>
   <packaging>iar-integration-test</packaging>
+  <properties>
+    <ivy.deploy.timeout.seconds>120</ivy.deploy.timeout.seconds>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>com.axonivy.utils.dmn.rule.engine</groupId>
       <artifactId>dmn-rule-engine-demo</artifactId>
       <version>${project.version}</version>
       <type>iar</type>
+    </dependency>
+    <dependency>
+      <groupId>com.axonivy.utils.dmn.rule.engine</groupId>
+      <artifactId>dmn-rule-engine-dashboard</artifactId>
+      <version>${project.version}</version>
+      <type>iar</type>
+    </dependency>
+    <dependency>
+      <groupId>com.axonivy.portal</groupId>
+      <artifactId>portal</artifactId>
+      <version>14.0.3</version>
+      <type>iar</type>
+    </dependency>
+    <dependency>
+      <groupId>com.axonivy.ivy.api</groupId>
+      <artifactId>ivy-api</artifactId>
     </dependency>
     <dependency>
       <groupId>com.axonivy.ivy.api.test</groupId>

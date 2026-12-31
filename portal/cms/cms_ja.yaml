@@ -337,6 +337,7 @@ ch.ivy.addon.portalkit.ui.jsf:
     resetSettingConfirmation: この設定を初期値に戻してもよろしいですか?
     restoreAllToDefault: すべてを初期値に戻す
     restoreDefault: 初期値に戻す
+    ruleManagement: ルール管理
     settingApplicationName: アプリケーション名の設定
     settingMultipleLanguages: 複数言語の設定
     usernameHint: システム管理者のユーザー名。

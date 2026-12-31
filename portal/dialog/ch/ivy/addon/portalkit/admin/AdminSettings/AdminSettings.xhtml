@@ -21,7 +21,7 @@
     </div>
   </h:panelGroup>
   <!-- TAB VIEW -->
-  <p:tabView id="adminTabView" rendered="#{permissionBean.hasAdminPermission()}" activeIndex="0" dynamic="true" styleClass="admin-setting-tab" widgetVar="adminTabView">
+  <p:tabView id="adminTabView" rendered="#{permissionBean.hasAdminPermission()}" activeIndex="0" dynamic="true" styleClass="admin-setting-tab w-full" widgetVar="adminTabView">
     <f:event listener="#{adminSettingBean.initAdminTabViewConfig()}" type="preRenderComponent"/>
     <p:ajax event="tabChange" listener="#{adminSettingBean.onTabChange}"/>
 
@@ -144,6 +144,13 @@
     <p:tab id="password-validation-tab" rendered="#{adminSettingBean.showPasswordValidationTab}"
       title="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/components/passwordValidation/titlePage')}">
       <ic:ch.ivy.addon.portalkit.component.PasswordValidation id="password-validation-component"/>
+    </p:tab>
+
+    <!-- RULE MANAGEMENT: the dashboard of the project dmn-rule-engine-dashboard -->
+    <p:tab id="rule-management-tab" rendered="#{not empty adminSettingBean.ruleDashboardLink}"
+      title="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/adminSettings/ruleManagement')}">
+      <iframe id="rule-dashboard-frame" src="#{adminSettingBean.ruleDashboardLink}" class="w-full h-screen border-none"
+        title="#{ivy.cms.co('/ch.ivy.addon.portalkit.ui.jsf/adminSettings/ruleManagement')}" />
     </p:tab>
     </p:tabView>
   <!-- SETTING DIALOG-->

@@ -1,0 +1,22 @@
+Dialogs:
+  com:
+    axonivy:
+      utils:
+        dmn:
+          rule:
+            engine:
+              dashboard:
+                RuleDashboard:
+                  Close: Close
+                  Decision: Decision
+                  Decisions: Decisions
+                  Details: Details
+                  Inputs: Inputs
+                  Intro: 'The DMN rules of this application: the .dmn files of its projects. Click a rule to see what it decides.'
+                  NoRules: No project of this application has a DMN file.
+                  Project: Project {0}
+                  Refresh: Refresh
+                  Result: Result
+                  Rule: Rule
+                  Title: Rule dashboard
+                  Unreadable: The DMN engine cannot read this file

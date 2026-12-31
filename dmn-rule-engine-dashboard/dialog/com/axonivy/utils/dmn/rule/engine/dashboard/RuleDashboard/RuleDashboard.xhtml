@@ -1,0 +1,74 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets"
+  xmlns:ic="http://ivyteam.ch/jsf/component" xmlns:p="primefaces">
+<h:body>
+  <ui:composition template="/layouts/frame-10-full-width.xhtml">
+    <ui:param name="cms" value="/Dialogs/com/axonivy/utils/dmn/rule/engine/dashboard/RuleDashboard/" />
+    <ui:define name="title">#{ivy.cms.co(cms.concat('Title'))}</ui:define>
+    <ui:define name="content">
+      <h:form id="form">
+        <div class="flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+          <span class="text-color-secondary">#{ivy.cms.co(cms.concat('Intro'))}</span>
+          <p:commandButton id="refresh" icon="pi pi-refresh" styleClass="ui-button-flat" value="#{ivy.cms.co(cms.concat('Refresh'))}"
+            actionListener="#{data.dashboard.load}" process="@this" update="@form"
+            oncomplete="if (PrimeFaces.widgets.rulesTable) PF('rulesTable').filter()" />
+        </div>
+
+        <p:staticMessage id="problem" severity="error" summary="#{data.dashboard.problem}" styleClass="w-full"
+          rendered="#{not empty data.dashboard.problem}" />
+
+        <p:dataTable id="rules" widgetVar="rulesTable" value="#{data.dashboard.rules}" var="rule" rowKey="#{rule.name}"
+          filteredValue="#{data.dashboard.filteredRules}" selectionMode="single" selection="#{data.dashboard.selected}"
+          emptyMessage="#{ivy.cms.co(cms.concat('NoRules'))}" rendered="#{empty data.dashboard.problem}">
+          <p:ajax event="rowSelect" update=":details-form" oncomplete="PF('detailsDialog').show()" />
+          <p:column headerText="#{ivy.cms.co(cms.concat('Rule'))}" sortBy="#{rule.name}" filterBy="#{rule.name}"
+            filterMatchMode="contains">
+            <!-- spans: PrimeFaces selects the row on a click on a cell or a span -->
+            <span class="block font-medium">#{rule.name}</span>
+            <span class="block text-sm text-color-secondary">#{ivy.cms.co(cms.concat('Project'), [rule.project])}</span>
+          </p:column>
+          <p:column headerText="#{ivy.cms.co(cms.concat('Decisions'))}">
+            <h:outputText value="#{ruleDisplayBean.decisions(rule)}" rendered="#{empty rule.problem}" />
+            <h:panelGroup styleClass="text-red-600" rendered="#{not empty rule.problem}">
+              <span class="pi pi-exclamation-triangle mr-2" title="#{ivy.cms.co(cms.concat('Unreadable'))}" />
+              <h:outputText value="#{rule.problem}" />
+            </h:panelGroup>
+          </p:column>
+        </p:dataTable>
+      </h:form>
+
+      <p:dialog id="details-dialog" widgetVar="detailsDialog" header="#{ivy.cms.co(cms.concat('Details'))}"
+        modal="true" responsive="true" fitViewport="true" closeOnEscape="true" resizable="false" width="64rem"
+        onHide="PF('rulesTable').unselectAllRows()">
+        <h:form id="details-form">
+          <div class="text-lg font-semibold">#{data.dashboard.selected.name}</div>
+          <div class="mb-3 text-color-secondary">#{ivy.cms.co(cms.concat('Project'), [data.dashboard.selected.project])}</div>
+          <p:staticMessage severity="error" summary="#{ivy.cms.co(cms.concat('Unreadable'))}"
+            detail="#{data.dashboard.selected.problem}" styleClass="w-full"
+            rendered="#{not empty data.dashboard.selected.problem}" />
+
+          <p:dataTable id="decisions" value="#{data.dashboard.selected.decisions}" var="decision"
+            rendered="#{empty data.dashboard.selected.problem}">
+            <p:column headerText="#{ivy.cms.co(cms.concat('Decision'))}">
+              <h:outputText value="#{decision.name}" styleClass="font-medium" />
+            </p:column>
+            <p:column headerText="#{ivy.cms.co(cms.concat('Inputs'))}">
+              <ui:repeat value="#{decision.inputs}" var="input">
+                <div>#{input.name} <span class="text-color-secondary">#{input.type}</span></div>
+              </ui:repeat>
+            </p:column>
+            <p:column headerText="#{ivy.cms.co(cms.concat('Result'))}">
+              <h:outputText value="#{decision.type}" />
+            </p:column>
+          </p:dataTable>
+
+          <div class="flex justify-content-end mt-3">
+            <p:commandButton id="close" type="button" styleClass="ui-button-flat" value="#{ivy.cms.co(cms.concat('Close'))}"
+              onclick="PF('detailsDialog').hide()" />
+          </div>
+        </h:form>
+      </p:dialog>
+    </ui:define>
+  </ui:composition>
+</h:body>
+</html>

@@ -1,0 +1,22 @@
+Dialogs:
+  com:
+    axonivy:
+      utils:
+        dmn:
+          rule:
+            engine:
+              dashboard:
+                RuleDashboard:
+                  Close: 閉じる
+                  Decision: デシジョン
+                  Decisions: デシジョン
+                  Details: 詳細
+                  Inputs: 入力
+                  Intro: このアプリケーションの DMN ルール（プロジェクトの .dmn ファイル）です。ルールをクリックすると、その判定内容が表示されます。
+                  NoRules: このアプリケーションには DMN ファイルを持つプロジェクトがありません。
+                  Project: プロジェクト {0}
+                  Refresh: 更新
+                  Result: 結果
+                  Rule: ルール
+                  Title: ルールダッシュボード
+                  Unreadable: DMN エンジンはこのファイルを読み取れません

@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/roles.json
+Roles:
+  - Id: DMN_RULE_ADMIN
+    Name: DMN rule administrator

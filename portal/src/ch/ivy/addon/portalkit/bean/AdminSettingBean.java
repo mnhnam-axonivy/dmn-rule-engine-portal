@@ -11,6 +11,7 @@ import org.primefaces.PrimeFaces;
 import org.primefaces.component.tabview.TabView;
 import org.primefaces.event.TabChangeEvent;
 
+import com.axonivy.portal.components.publicapi.ProcessStartAPI;
 import com.axonivy.portal.components.util.FacesMessageUtils;
 
 import ch.ivy.addon.portalkit.enums.GlobalVariable.Option;
@@ -30,9 +31,11 @@ public class AdminSettingBean implements Serializable {
   public static final String ANNOUNCEMENT_SETTING_TAB_ID = "announcement-tab";
   public static final String ROLE_MANAGEMENT_TAB_ID = "role-management-tab";
   public static final String PASSWORD_VALIDATION_TAB_ID = "password-validation-tab";
+  private static final String RULE_DASHBOARD_START = "dmn-rule-engine-dashboard/RuleDashboard/dashboard.ivp";
   private boolean isShowRoleManagementTab;
   private boolean isTabChangeEventTriggered;
   private boolean isShowPasswordValidationTab;
+  private String ruleDashboardLink;
 
   public void initAdminTabViewConfig() {
     if (isTabChangeEventTriggered) {
@@ -41,6 +44,7 @@ public class AdminSettingBean implements Serializable {
     }
     isShowRoleManagementTab = canSeeRoleManagement();
     isShowPasswordValidationTab = canSeePasswordValidation();
+    ruleDashboardLink = ProcessStartAPI.findStartableLinkByUserFriendlyRequestPath(RULE_DASHBOARD_START);
     // Settings is the first tab, so its data must be loaded on the initial render
     // (onTabChange only fires when the user switches to another tab and back).
     invokeAdminSettingsComponentLogic("#{logic.initAdminSettings}", new Object[] {});
@@ -118,5 +122,10 @@ public class AdminSettingBean implements Serializable {
 
   public void setShowPasswordValidationTab(boolean isShowPasswordValidationTab) {
     this.isShowPasswordValidationTab = isShowPasswordValidationTab;
+  }
+
+  /** @return empty without the project dmn-rule-engine-dashboard, or if the user may not start its dashboard */
+  public String getRuleDashboardLink() {
+    return ruleDashboardLink;
   }
 }
